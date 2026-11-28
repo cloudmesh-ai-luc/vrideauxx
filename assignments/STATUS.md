@@ -12,18 +12,105 @@ Changes to [`.gitignore`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/mai
 * **Completed:** Designed and deployed the Continuous Integration (CI) pipeline using GitHub Actions ([`.github/workflows/ci.yml`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/.github/workflows/ci.yml))
 
 
-## Upcoming
-
-* **Next Steps:** Establish Continuous Deployment (CD) to a cloud environment and configure UptimeRobot monitoring.
-
-  ```GitHub Actions could deploy to cloud services when the runner has network access and appropriate credentials. The current CI workflow only builds and scans; it has no deployment job or target to configure. Locally, deployment could be tested with Docker Compose and a shell script or Make target using environment variables kept outside Git. For a free class project, I would use GitHub Actions for CI and a small manually triggered deployment or self-hosted runner only when appropriate. For a large enterprise, I would evaluate GitHub Actions alongside Jenkins or another enterprise CI/CD platform based on security controls, network access, auditability, approvals, support, and operational cost; Jenkins offers infrastructure control but requires maintenance.```
-
 ## Project Weekly Progress (`vrideauxx`)
 
 * **AI Inference & Deployment:** Finalizing AI compute allocation (evaluating Chameleon DGX hosting vs. external AI inference API) and establishing Continuous Deployment (CD) to a cloud environment via `cloudmesh-ai-vm`.
 * **Observability:** Configuring UptimeRobot uptime monitoring and Discord Webhook alerts.
 * **Documentation & Demo:** Linking `README.md` directly to the existing MkDocs documentation (`index.md` and `project/project.md`), keeping installation and execution steps current, and adding screenshots or a short walkthrough video if needed.
+### November 27, 2026 — Project Deployment Milestone
 
+#### Completed
+
+- Successfully installed and configured CMX using the
+  updated Cloudmesh `dev3` source.
+
+- Evaluated Chameleon KVM@TACC and Jetstream2 for project
+  deployment.
+
+- Selected Jetstream2 after encountering infrastructure
+  scheduling failures on Chameleon.
+
+- Successfully provisioned a cloud VM using CMX:
+  - Provider: Jetstream2
+  - VM name: `secure-ai-devops`
+  - Flavor: `m3.small`
+  - RAM: 6 GB
+  - Operating system: Ubuntu 24.04
+
+- Successfully verified:
+  - Cloud authentication.
+  - VM provisioning.
+  - Floating IP assignment.
+  - SSH connectivity.
+  - Docker installation and functionality.
+
+- Transferred the existing FastAPI application to the
+  Jetstream2 instance.
+
+- Successfully built the Docker image and launched the
+  application container on the remote VM.
+
+- Validated application endpoints:
+
+| Endpoint | Result | Status |
+|---|---|---|
+| `GET /health` | HTTP 200 | PASS |
+| `POST /analyze` with valid input | HTTP 200 | PASS |
+| `POST /analyze` without required input | HTTP 422 | PASS |
+| `GET /docs` | HTTP 200 | PASS |
+
+- Verified the expected health response:
+  `{"status":"healthy"}`.
+
+- Confirmed that the application correctly reports when
+  the AI API key has not been configured.
+
+#### Implementation Challenges
+
+- Encountered a defect in the CMX configuration commands.
+  Bypassed the issue by updating the local configuration
+  directly.
+
+- Encountered a Chameleon VM existence-check defect.
+  Implemented and tested a targeted provider correction.
+  This contribution is documented separately under
+  Cloudmesh-ai-vm Weekly Progress.
+
+- Chameleon instance provisioning subsequently failed
+  because OpenStack could not find an eligible host.
+
+- Migrated the deployment to Jetstream2, successfully
+  provisioning the VM and deploying the application
+  without requiring additional provider source changes.
+
+#### Milestone Achieved
+
+**Successful manual cloud deployment of the containerized
+FastAPI microservice using infrastructure provisioned
+through CMX.**
+
+The application is currently accessible through localhost
+on the cloud VM. Public access and automated deployment
+have not yet been configured.
+
+#### Remaining Project Work
+
+- [ ] Integrate real external AI inference.
+- [ ] Implement application endpoint unit tests.
+- [ ] Create reusable CMX deployment scripts.
+- [ ] Implement and validate `make check`.
+- [ ] Finalize GitHub Actions CI/CD workflow.
+- [ ] Validate automated security scanning.
+- [ ] Configure automated cloud deployment.
+- [ ] Configure uptime monitoring and notifications.
+- [ ] Update project documentation and architecture.
+- [ ] Capture final demonstration evidence.
+
+# Upcoming
+
+* **Next Steps:** Establish Continuous Deployment (CD) to a cloud environment and configure UptimeRobot monitoring.
+
+  ```GitHub Actions could deploy to cloud services when the runner has network access and appropriate credentials. The current CI workflow only builds and scans; it has no deployment job or target to configure. Locally, deployment could be tested with Docker Compose and a shell script or Make target using environment variables kept outside Git. For a free class project, I would use GitHub Actions for CI and a small manually triggered deployment or self-hosted runner only when appropriate. For a large enterprise, I would evaluate GitHub Actions alongside Jenkins or another enterprise CI/CD platform based on security controls, network access, auditability, approvals, support, and operational cost; Jenkins offers infrastructure control but requires maintenance.```
 
 # Updates
 
@@ -46,23 +133,113 @@ Changes to [`.gitignore`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/mai
 ## Cloudmesh-ai-vm Weekly Progress (Branch: `dev3`)
 
 
-* due Thus Nov 19/26: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-    * What progress have you made in chameleon and/or jetstream
-       * include urls to pull requests and/or issues
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-* due Thus Dec 03: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-    * What progress have you made in chameleon and/or jetstream
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
+1. November 19/26 provider progress
+### Due Thursday, November 19/26
+
+#### Local Cloud — WSL2 and Multipass
+
+- **WSL2:** Corrected stale integration test expectations for
+  provider response fields. Three selected integration tests
+  passed.
+  - [PR #130](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/130)
+  - Merged into `dev3` on November 19.
+
+- **Multipass:** Updated the plain-text `info()` fallback to
+  normalize status and IPv4 fields.
+  - Verification: `27 passed in 1.23s`.
+  - [PR #180](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/180)
+  - PR submitted and subsequently closed without merging.
+  - Live smoke testing remains pending.
+
+#### Research Cloud — Chameleon and Jetstream2
+
+- Continued reviewing provider implementations, configuration
+  requirements, and previously reported smoke test failures.
+- Previous issue reports (October 24):
+  - [Jetstream #93](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/93)
+  - [Chameleon #94](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/issues/94)
+- Additional provider development performed November 27 is
+  documented under the December 3 reporting period.
+
+#### Public Cloud — AWS, Azure, or GCP
+
+- Public cloud provider development and verification remain
+  outstanding.
+
+### Due Thursday, December 3 — In Progress
+
+#### Local Cloud
+
+- Additional provider improvements and live smoke testing
+  pending.
+- Smoke test results: Pending.
+
+#### Research Cloud — Chameleon and Jetstream2
+
+**November 27, 2026**
+
+- Identified a Chameleon provisioning defect in `_vm_exists()`
+  where checking for a nonexistent VM caused an HTTP 404
+  error rather than returning `False`.
+
+- Corrected the implementation to use `get_server_id()`
+  while preserving exception handling for API failures.
+
+- Used LLM assistance to investigate the traceback and
+  develop focused regression tests. Verified the source
+  changes and executed the tests locally.
+
+- Added three regression tests covering:
+  - Nonexistent VMs.
+  - Existing VMs.
+  - Cloud API failures.
+
+- **Regression test results:** `3 passed in 0.46s`.
+
+- **Broader unit testing:** 28 tests passed before the
+  49-test suite was interrupted. Full-suite validation
+  remains pending.
+
+- **Branch:** `fix/chameleon-vm-exists`
+- **Commit:** `e5b36d1`
+- **Commit description:** Fix Chameleon VM existence check
+  for nonexistent instances.
+- **Pull request:** Pending submission.
+
+- **Live validation:** Provisioning progressed beyond the
+  corrected existence check and successfully created an
+  active reservation. Instance startup subsequently failed
+  with an OpenStack HTTP 500 scheduling error:
+  "No valid host was found. There are not enough hosts
+  available."
+
+- Identified additional CMX defects:
+  - Configuration commands missing the required `ctx`
+    argument.
+  - Jetstream account command missing the
+    `get_account_info()` method.
+
+- Successfully verified Jetstream2 VM provisioning,
+  floating IP assignment, and SSH connectivity during
+  semester project integration.
+
+- Formal smoke test results submission remains pending.
+  Manual integration validation and unit tests are
+  documented separately from formal smoke test results.
+
+#### Public Cloud — AWS, Azure, or GCP
+
+- Provider development and smoke testing pending.
+- Pull request/issue links: Pending.
+- Smoke test results: Pending.
+
+#### November 28 — Reporting Setup
+
+- Verified consistent global Git author identity.
+- Verified correct author information for the Chameleon
+  bug-fix commit.
+- Raw smoke test results, analysis, and individual
+  submission links remain pending.
 * due Thus Dec 10: 
     * What concrete progress did you make in your local cloud
        * include urls to pull requests and/or issues
