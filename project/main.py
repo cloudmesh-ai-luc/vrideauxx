@@ -86,7 +86,8 @@ def analyze_text(
     try:
         sentiment, confidence = classify_text(text)
 
-    except Exception as exc:
+    # API boundary: convert unexpected inference failures to a safe response.
+    except Exception as exc:  # noqa: BLE001
         logger.error(
             "Inference failed: %s", type(exc).__name__
         )
