@@ -42,7 +42,7 @@ jobs:
             -r project/requirements-dev.txt
 
       - name: Python Static Analysis - Ruff
-        run: python -m ruff check project/main.py project/test_main.py
+        run: python -m ruff check project/main.py project/test_main.py project/verify_ci.py
 
       - name: Application Unit Tests
         run: python -m pytest -v project/test_main.py

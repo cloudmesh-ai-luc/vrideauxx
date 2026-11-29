@@ -1,13 +1,37 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IP="${1:?Usage: bash project/deploy.sh IP COMMIT_SHA}"
-SHA="${2:?Provide the commit SHA that passed CI}"
+SHA="${1:?Usage: bash project/deploy.sh COMMIT_SHA [--check-only]}"
+MODE="${2:-}"
 KEY="${SSH_KEY:-$HOME/.ssh/488_JSkey.pem}"
-TARGET="ubuntu@$IP"
 
 cd "$(git rev-parse --show-toplevel)"
-SHA="$(git rev-parse "$SHA^{commit}")"
+SHA="$(git rev-parse --verify "$SHA^{commit}")"
+
+echo "Verifying GitHub Actions approval..."
+python project/verify_ci.py "$SHA"
+
+echo "Discovering Jetstream instance through CMX..."
+INFO="$(cmx vm --cloud jetstream info secure-ai-devops)"
+INFO="$(printf '%s\n' "$INFO" | tr -d '\r')"
+
+if ! printf '%s\n' "$INFO" | grep -Eq '^[[:space:]]*State:[[:space:]]+ACTIVE[[:space:]]*$'; then
+    echo "Deployment blocked: VM is not active."
+    exit 1
+fi
+
+IP="$(printf '%s\n' "$INFO" | awk '$1 == "FloatingIP:" {print $2}')"
+
+python -c 'import ipaddress, sys; ipaddress.IPv4Address(sys.argv[1])' "$IP"
+
+TARGET="ubuntu@$IP"
+
+echo "CMX discovered floating IP: $IP"
+
+if [ "$MODE" = "--check-only" ]; then
+    echo "Deployment preflight passed."
+    exit 0
+fi
 
 SSH_OPTS=(
     -i "$KEY"
