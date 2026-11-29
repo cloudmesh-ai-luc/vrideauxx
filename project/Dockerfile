@@ -6,6 +6,11 @@ ENV PYTHONUNBUFFERED=1 \
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        libzstd1=1.5.7+dfsg-1+deb13u1 \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY requirements.txt requirements-model.txt ./
@@ -13,6 +18,9 @@ COPY requirements.txt requirements-model.txt ./
 RUN pip install --no-cache-dir \
     -r requirements.txt \
     -r requirements-model.txt
+
+RUN python -m pip uninstall -y setuptools \
+    && python -m pip check
 
 ARG MODEL_URL=https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english/resolve/4643665f84c6760e3cbf6adaace6c398592270af/onnx
 
