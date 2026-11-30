@@ -4,7 +4,22 @@ Changes to [`.gitignore`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/mai
 
 ```I will work on looking into your question about a shared repo and add an md file with the research on piazza.```
 
-```For the `make check`, the intended development workflow is `make check` locally before `git add`, `git commit`, and pushing a PR. That target should execute the same relevant tests and static/security checks as CI, including Ruff, Hadolint, Gitleaks, and Trivy where installed. Implementation and successful execution of `make check` have not yet been verified. It's still currently an action item.```
+**Local Development Validation — Updated November 29, 2026**
+
+The `make check` target has been implemented and
+successfully validated on both the project integration
+branch and main.
+
+The target performs Ruff static analysis and Pytest
+application unit testing before committing changes.
+
+Full container builds, Gitleaks secret scanning,
+Hadolint Dockerfile linting, Trivy vulnerability
+scanning, and offline inference integration tests
+are executed through GitHub Actions.
+
+Final local verification: Ruff passed and all eight
+application unit tests passed.
 
 ## Completed
 * **Completed:** Initialized project directory, created FastAPI boilerplate, set up [`requirements.txt`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/requirements.txt) and [`.gitignore`](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/.gitignore)
@@ -93,22 +108,452 @@ The application is currently accessible through localhost
 on the cloud VM. Public access and automated deployment
 have not yet been configured.
 
-#### Remaining Project Work
+### November 28, 2026 — AI Integration and DevSecOps Implementation
 
-- [ ] Integrate real external AI inference.
-- [ ] Implement application endpoint unit tests.
-- [ ] Create reusable CMX deployment scripts.
-- [ ] Implement and validate `make check`.
-- [ ] Finalize GitHub Actions CI/CD workflow.
-- [ ] Validate automated security scanning.
-- [ ] Configure automated cloud deployment.
-- [ ] Configure uptime monitoring and notifications.
-- [ ] Update project documentation and architecture.
-- [ ] Capture final demonstration evidence.
+#### AI Inference Integration
+
+- Replaced the external Hugging Face inference API with
+  a self-hosted DistilBERT ONNX sentiment analysis model
+  after encountering hosted API billing requirements.
+- Eliminated the requirement for external AI API credentials.
+- Successfully integrated the model into the FastAPI
+  REST microservice.
+- Implemented input validation and inference error handling.
+- Added SHA256 integrity verification of the downloaded
+  ONNX model.
+- Successfully verified positive and negative sentiment
+  classification on Jetstream2.
+- Verified offline AI inference with container networking
+  disabled.
+
+#### Application Testing and Local Validation
+
+- Implemented eight application unit tests covering:
+  - Health endpoint availability.
+  - Input validation.
+  - Positive and negative sentiment classification.
+  - Inference failure handling.
+- All eight application unit tests passed.
+- Ruff static analysis passed.
+- Implemented and successfully executed the local
+  `make check` target.
+- Full container and security scanning is performed
+  through GitHub Actions.
+
+#### DevSecOps Pipeline
+
+Implemented and validated the following automated CI checks:
+
+| CI Stage | Result |
+|---|---|
+| Gitleaks secret scanning | PASS |
+| Ruff static analysis | PASS |
+| Pytest application unit tests | PASS |
+| Hadolint Dockerfile linting | PASS |
+| Docker image build | PASS |
+| Trivy vulnerability scanning | PASS |
+| Offline AI inference integration | PASS |
+
+#### Vulnerability Detection and Remediation
+
+- Initial Trivy scanning identified three HIGH severity
+  vulnerability findings.
+- The CI pipeline correctly failed and prevented approval
+  of the affected revision.
+- Updated the affected Debian `libzstd1` library.
+- Removed unnecessary setuptools components containing
+  vulnerable bundled dependencies.
+- Verified Python dependency consistency following
+  remediation using `pip check`.
+- Successfully passed subsequent Trivy scans without
+  disabling the security gate.
+- Updated GitHub Actions checkout and Python setup action
+  versions.
+
+The vulnerability scan enforces HIGH and CRITICAL severity
+findings with available fixes. Passing the scan does not
+imply that the image is free of all vulnerabilities.
+
+Evidence:
+
+- [Initial failed CI run](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46211359849)
+- [Successful CI run following remediation](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46212554053)
+
+#### Automated Cloud Deployment
+
+- Implemented `project/deploy.sh` to automate deployment
+  to Jetstream2 infrastructure provisioned through CMX.
+- Implemented `project/verify_ci.py` to verify successful
+  completion of required GitHub Actions checks for a
+  specific Git commit.
+- Verified that deployment is blocked when required
+  CI checks fail.
+- Verified that successfully validated commits are
+  approved for deployment.
+- Integrated automatic CMX floating IP discovery.
+- Implemented strict SSH host verification, committed
+  source transfer, Docker image building, offline
+  inference testing, container replacement, and
+  application health validation.
+- Implemented rollback logic to restore the previous
+  container if deployment fails.
+- Successfully executed the complete integrated
+  deployment workflow on Jetstream2.
+
+Evidence:
+
+- [Deployment integration commit](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/19cc6b5bbd3b800aff6ed17dcd6bb9117ef4b8b1)
+- [Successful integrated CI run](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46220224990)
+- [Project integration branch](https://github.com/cloudmesh-ai-luc/vrideauxx/tree/project/cmx-integration)
+
+#### Container Runtime Security
+
+Successfully verified the following controls on Jetstream2:
+
+| Runtime Control | Result |
+|---|---|
+| Container availability | PASS |
+| Recurring Docker health checks | Healthy |
+| Non-root execution | UID 10001 |
+| Privilege escalation prevention | Enabled |
+| Linux capability restrictions | ALL dropped |
+| Application port binding | Localhost only |
+| Live AI sentiment analysis | PASS |
+| Offline model inference | PASS |
+
+#### Milestone Achieved
+
+Successfully implemented and demonstrated a functioning
+AI-powered REST microservice with automated security
+validation and CI-gated cloud deployment using CMX
+and Jetstream2.
+
+### November 29, 2026 — Observability, Final Validation, and Project Integration
+
+#### Cloud Instance Lifecycle Management
+
+- Shelved the Jetstream2 instance overnight to conserve
+  shared cloud computing resources and allocation.
+- Successfully unshelved the existing instance.
+- Verified that the floating IP address was retained.
+- Confirmed that the Docker application automatically
+  resumed operation without requiring redeployment.
+- Verified that the application remained healthy
+  following restoration of the VM.
+
+#### Discord CI Failure Notifications
+
+- Created a dedicated Discord notification channel
+  for project-related alerts.
+- Configured a Discord webhook for GitHub Actions
+  failure reporting.
+- Stored the webhook URL securely as a GitHub Actions
+  repository secret.
+- Updated the CI workflow to identify failed stages
+  and provide stage-specific failure explanations.
+- Included repository, branch, commit, deployment
+  approval status, and workflow log links in alerts.
+- Avoided transmitting potentially sensitive raw
+  CI logs to Discord.
+- Created a temporary development branch containing
+  an intentionally failing unit test.
+- Successfully verified that:
+  - Pytest detected the intentional failure.
+  - The CI pipeline reported failure.
+  - Discord received the expected notification.
+  - The working application remained unaffected.
+
+Evidence:
+
+- [Discord notification implementation](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/ac89afb)
+
+#### Restricted External Health Endpoint
+
+- Installed and configured Nginx on the Jetstream2 VM.
+- Implemented a reverse proxy exposing only the
+  application health endpoint for external monitoring.
+- Preserved the FastAPI container's localhost-only
+  port binding.
+- Configured an IPv4 allowlist using UptimeRobot's
+  published monitoring server addresses.
+- Configured a dedicated Jetstream2 security group
+  permitting HTTP traffic to the Nginx reverse proxy.
+- Enforced monitoring IP restrictions at the Nginx
+  application layer.
+- Did not expose the AI inference service directly
+  to the public internet.
+
+Successfully verified the following access restrictions:
+
+| Request | Expected Result | Actual Result |
+|---|---|---|
+| Authorized GET /health | HTTP 200 | PASS |
+| Authorized HEAD /health | HTTP 200 | PASS |
+| Unauthorized external /health | HTTP 403 | PASS |
+| POST /health | HTTP 403 | PASS |
+| External /analyze | HTTP 404 | PASS |
+| External /docs | HTTP 404 | PASS |
+
+#### UptimeRobot External Monitoring
+
+- Created an UptimeRobot monitoring account and
+  configured HTTP availability monitoring.
+- Configured the monitor to check the restricted
+  Nginx health endpoint at five-minute intervals.
+- Integrated UptimeRobot with a dedicated Discord
+  webhook for downtime and recovery notifications.
+- Verified that external monitoring requests reached
+  the Jetstream2 application through Nginx.
+
+#### Monitoring Integration Troubleshooting
+
+- Initial UptimeRobot requests returned HTTP 405
+  (Method Not Allowed).
+- Investigated Nginx access and error logs.
+- Identified that UptimeRobot issued HTTP HEAD
+  requests while the FastAPI health endpoint
+  supported GET requests.
+- Updated Nginx to forward permitted HEAD and GET
+  monitoring requests to the backend using GET.
+- Successfully restored external monitoring without
+  weakening the IP allowlist or endpoint restrictions.
+- Verified that UptimeRobot detected recovery and
+  delivered the corresponding Discord notification.
+
+#### Controlled Application Outage and Recovery
+
+Performed an intentional application outage to validate
+the complete external monitoring and notification workflow.
+
+- Scheduled an automatic recovery command as a precaution.
+- Temporarily stopped the application Docker container.
+- Verified that Nginx returned HTTP 502 (Bad Gateway).
+- Confirmed that UptimeRobot detected the outage.
+- Successfully received the Discord downtime notification.
+- Restarted the application container.
+- Verified that the health endpoint returned HTTP 200.
+- Confirmed that UptimeRobot detected recovery.
+- Successfully received the Discord recovery notification.
+- Verified that the Docker container returned to a
+  healthy state and Nginx remained operational.
+
+| Monitoring Test | Result |
+|---|---|
+| External availability detection | PASS |
+| Application outage detection | PASS |
+| Discord downtime notification | PASS |
+| HTTP failure explanation | PASS |
+| Application restoration | PASS |
+| External recovery detection | PASS |
+| Discord recovery notification | PASS |
+
+Screenshots, terminal output, and Nginx access logs
+were collected as supporting demonstration evidence.
+
+#### Reproducible Monitoring Configuration
+
+- Preserved the successfully tested Nginx configuration
+  in the project repository.
+- Created a reusable monitoring setup script that:
+  - Installs Nginx if necessary.
+  - Downloads and validates UptimeRobot IPv4 addresses.
+  - Generates the monitoring IP allowlist.
+  - Installs the restricted reverse proxy configuration.
+  - Validates the Nginx configuration.
+  - Enables and starts the monitoring service.
+  - Verifies the application health endpoint.
+- Successfully validated the setup script's shell syntax.
+- Added `.gitattributes` to preserve Linux-compatible
+  line endings for shell scripts and configuration files.
+- Updated deployment and monitoring scripts to retain
+  executable permissions in Git.
+
+Evidence:
+
+- [Monitoring configuration and automation](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/5d28a53)
+- [Linux portability corrections](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/40095ee)
+
+#### Docker Compose Validation
+
+- Verified Docker Compose installation on Jetstream2:
+  `Docker Compose version 2.40.3`.
+- Validated the Compose configuration using an isolated
+  temporary container and the existing application image.
+- Used a separate localhost port to avoid disrupting
+  the running application and external monitoring.
+- Successfully verified container startup, health checks,
+  AI inference, and non-root execution.
+- Automatically removed the temporary container and
+  network following validation.
+
+| Docker Compose Test | Result |
+|---|---|
+| Configuration validation | PASS |
+| Container creation | PASS |
+| Container health check | Healthy in 5.8 seconds |
+| Application health endpoint | PASS |
+| AI inference | PASS |
+| Non-root execution | UID 10001 |
+| Container and network cleanup | PASS |
+
+#### Repository Governance and Branch Protection
+
+- Investigated GitHub branch protection settings as
+  specified in the original project proposal.
+- Confirmed that administrative repository settings
+  are restricted in the course-managed repository.
+- Repository-level branch protection could not be
+  configured using the available student permissions.
+- Retained the automated CI deployment gate to prevent
+  deployment of revisions that have not successfully
+  completed all required CI checks.
+
+The deployment gate enforces deployment approval but
+does not replace repository-level merge restrictions.
+An authorized repository administrator would be required
+to configure branch protection.
+
+#### Final Project Integration
+
+- Synchronized the project integration branch with `main`
+  while preserving existing STATUS.md changes.
+- Successfully completed final local validation.
+- Verified that the integration branch had no outstanding
+  merge conflicts.
+- Successfully merged the project integration branch
+  into `main` through Pull Request #6.
+- Synchronized the local repository with the updated
+  remote main branch.
+- Successfully executed `make check` on `main`:
+  - Ruff: All checks passed.
+  - Pytest: 8 passed in 0.44 seconds.
+- Verified that the deployment gate correctly rejected
+  approval while the main branch CI run was incomplete.
+- Successfully verified deployment approval after all
+  required main branch CI checks completed.
+
+Final validated implementation commit:
+
+`f3d5eab6612b6ce07da9afd0771dffa120753c1b`
+
+| Final Main Branch CI Stage | Result |
+|---|---|
+| Gitleaks secret scanning | PASS |
+| Ruff static analysis | PASS |
+| Application unit tests | PASS |
+| Hadolint Dockerfile linting | PASS |
+| Docker image build | PASS |
+| Trivy vulnerability scanning | PASS |
+| Offline AI inference integration | PASS |
+| Automated CI deployment approval | PASS |
+
+Evidence:
+
+- [Project Pull Request #6 — Merged](https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6)
+- [Successful final PR validation](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46336876198)
+- [Successful final main branch CI](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971)
+- [Final validated implementation commit](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b)
+- [Project source code](https://github.com/cloudmesh-ai-luc/vrideauxx/tree/main/project)
+
+#### LLM-Assisted Development and Verification
+
+- Used ChatGPT to assist with implementation planning,
+  code generation, application testing, vulnerability
+  remediation, deployment automation, monitoring
+  integration, and troubleshooting.
+- Reviewed generated code and applied changes locally.
+- Executed application tests, security scans, cloud
+  commands, deployment scripts, and monitoring
+  validation independently.
+- Used actual test results, CI logs, HTTP responses,
+  and runtime output to evaluate proposed solutions.
+- Verified committed changes and successful integration
+  through GitHub Actions.
+- Used controlled failure scenarios to demonstrate
+  deployment enforcement, failure notifications,
+  and application recovery.
+
+#### Project Scope and Implementation Decisions
+
+- Selected Jetstream2 instead of Chameleon due to
+  infrastructure scheduling failures.
+- Used one non-local cloud provider in accordance with
+  the revised semester project requirements.
+- Selected self-hosted ONNX inference instead of a paid
+  external inference API.
+- Implemented manually initiated, automatically CI-gated
+  deployment to avoid storing cloud credentials in GitHub
+  or maintaining a dedicated deployment runner.
+- Deployment rebuilds the approved source revision rather
+  than transferring the exact CI-scanned image.
+- Implemented UptimeRobot and Discord observability as
+  specified in the original project proposal.
+- Restricted external monitoring to a dedicated health
+  endpoint rather than exposing the full REST API.
+- Used HTTP for non-sensitive health monitoring.
+- Repository-level branch protection remains restricted
+  by course repository permissions.
+
+#### Known Limitations
+
+This project is an educational proof of concept and
+is not intended for production use.
+
+- Deployment is manually initiated rather than fully
+  unattended following a merge.
+- Exact scanned-image artifact promotion is not implemented.
+- Rollback logic is implemented, but a deliberately
+  failed deployment has not been used to validate
+  the rollback path.
+- The monitoring setup script reproduces the working
+  configuration but has not been tested on a fresh VM.
+- The UptimeRobot IP allowlist must be refreshed if
+  monitoring server addresses change.
+- External monitoring must be paused during intentional
+  VM shelving to avoid unnecessary downtime alerts.
+- Repository-level branch protection requires
+  administrative permissions.
+
+#### Final Technical Milestone Achieved
+
+Successfully completed, tested, and integrated an
+end-to-end DevSecOps proof of concept demonstrating
+the three principal areas of the course:
+
+- **Cloud Computing:** CMX-based Jetstream2 infrastructure
+  provisioning, lifecycle management, and deployment.
+- **Artificial Intelligence:** Self-hosted DistilBERT ONNX
+  inference through a FastAPI REST microservice.
+- **DevOps and Security:** Automated CI testing, security
+  scanning, vulnerability remediation, CI-gated deployment,
+  external monitoring, and automated failure notifications.
+
+The technical implementation is complete and has been
+successfully merged into the main branch.
+
+
+#### Remaining Project Work
+- [ ] Update project README and MkDocs documentation.
+- [ ] Update final architecture and workflow diagrams.
+- [ ] Consolidate screenshots and testing evidence.
+- [ ] Complete final project report.
+- [ ] Record final project demonstration.
 
 # Upcoming
 
-* **Next Steps:** Establish Continuous Deployment (CD) to a cloud environment and configure UptimeRobot monitoring.
+Remaining activities focus on documentation and final submission:
+
+- Update the README and existing MkDocs documentation
+  to reflect the completed implementation.
+- Update architecture, CI/CD workflow, AI inference,
+  and monitoring diagrams.
+- Consolidate successful and failed CI results,
+  deployment logs, runtime verification, and monitoring
+  screenshots.
+- Document implementation decisions, encountered
+  challenges, resolutions, and production limitations.
+- Complete the final project report.
+- Record the final project demonstration.
 
   ```GitHub Actions could deploy to cloud services when the runner has network access and appropriate credentials. The current CI workflow only builds and scans; it has no deployment job or target to configure. Locally, deployment could be tested with Docker Compose and a shell script or Make target using environment variables kept outside Git. For a free class project, I would use GitHub Actions for CI and a small manually triggered deployment or self-hosted runner only when appropriate. For a large enterprise, I would evaluate GitHub Actions alongside Jenkins or another enterprise CI/CD platform based on security controls, network access, auditability, approvals, support, and operational cost; Jenkins offers infrastructure control but requires maintenance.```
 
@@ -308,4 +753,15 @@ have not yet been configured.
 ### Project: Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline (Flexible / Milestone-Based Allocation)
 
 * **Planned Hours:** ~3–6 hours/week (variable, milestone-driven)
-* **Status:** Because the core FastAPI service, Docker Compose setup, MkDocs documentation site are already complete, remaining hours scale dynamically around GitHub Actions DevSecOps CI pipeline (Ruff, Gitleaks, Hadolint, Trivy) milestone completion—specifically CD automation via `cloudmesh-ai-vm`, final AI inference integration, UptimeRobot/Discord alerts, and linking `README.md` to the MkDocs site.
+* **Status as of November 29, 2026:** Technical
+  implementation completed, tested, and merged into main.
+* **Completed:** AI inference, CMX cloud integration,
+  Docker containerization, automated CI security scanning,
+  vulnerability remediation, CI-gated deployment,
+  UptimeRobot monitoring, Discord notifications, and
+  controlled failure and recovery validation.
+* **Remaining:** Final documentation, architecture
+  diagrams, evidence consolidation, project report,
+  and demonstration recording.
+* **Final CI Status:** All required checks passed.
+* **Evidence:** [Final successful CI run](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971)
