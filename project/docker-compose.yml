@@ -1,9 +1,28 @@
-version: '3.8'
-
 services:
   api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: secure-ai-devops:onnx
+    container_name: secure-ai-devops
+    restart: unless-stopped
+
     ports:
-      - "8000:8000"
-    environment:
-      - AI_API_KEY=dummy_key
+      - "127.0.0.1:8000:8000"
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
