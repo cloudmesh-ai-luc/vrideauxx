@@ -9,6 +9,125 @@ chameloncloud id: vrideaux24@gmail.com<br/>
 access id: vrideaux<br/>
 github id: vrideauxx<br/>
 
+## Semester Project — COMP 488
+
+### Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline
+
+**Status as of November 29, 2026:** Technical implementation
+complete, validated, and merged into main. Final report and
+demonstration preparation are in progress.
+
+### Project Overview
+
+This project demonstrates the integration of the three
+principal areas of the course: Cloud Computing, Artificial
+Intelligence, and DevOps.
+
+The implementation consists of a Python FastAPI REST
+microservice utilizing a self-hosted DistilBERT ONNX model
+for sentiment analysis. The application is containerized
+using Docker and deployed to Jetstream2 infrastructure
+managed through Cloudmesh CMX.
+
+GitHub Actions provides automated application testing,
+static analysis, secret detection, Dockerfile linting,
+container vulnerability scanning, and offline AI inference
+validation.
+
+A manually initiated, automated deployment workflow
+verifies successful CI completion before permitting
+cloud deployment. Nginx, UptimeRobot, and Discord
+provide restricted external health monitoring and
+automated failure and recovery notifications.
+
+### Project Features
+
+- [x] FastAPI REST microservice.
+- [x] Self-hosted DistilBERT ONNX AI inference.
+- [x] Cloudmesh CMX and Jetstream2 integration.
+- [x] Docker containerization.
+- [x] Docker Compose validation.
+- [x] Automated application unit testing.
+- [x] Ruff static analysis.
+- [x] Gitleaks secret scanning.
+- [x] Hadolint Dockerfile linting.
+- [x] Trivy container vulnerability scanning.
+- [x] Container vulnerability remediation.
+- [x] Automated CI-gated cloud deployment.
+- [x] Container runtime security controls.
+- [x] Restricted Nginx health endpoint.
+- [x] UptimeRobot external availability monitoring.
+- [x] Discord CI failure notifications.
+- [x] Discord downtime and recovery notifications.
+- [x] Controlled failure and recovery testing.
+- [x] Final integration and CI validation.
+- [x] MkDocs technical documentation.
+
+Repository-level branch protection was investigated but
+could not be configured due to administrative restrictions
+on the course-managed repository.
+
+### Project Documentation and Resources
+
+| Resource | Description |
+|---|---|
+| [MkDocs Website](https://cloudmesh-ai-luc.github.io/vrideauxx/) | Published project documentation |
+| [Technical Documentation](docs/project/project.md) | Architecture, implementation, testing, and reproduction instructions |
+| [Project Source Code](project/) | Application and deployment implementation |
+| [Project Status and Weekly Progress](assignments/STATUS.md) | Development milestones and coursework updates |
+| [CI/CD Workflow](.github/workflows/ci.yml) | Automated testing and security validation |
+| [Deployment Script](project/deploy.sh) | CI-gated Jetstream2 deployment |
+| [CI Verification Script](project/verify_ci.py) | Commit-specific deployment approval |
+| [Docker Compose](project/docker-compose.yml) | Container configuration |
+| [Monitoring Configuration](project/monitoring/) | Restricted Nginx monitoring setup |
+
+### Final Validation Results
+
+| Validation | Result |
+|---|---|
+| Ruff static analysis | PASS |
+| Application unit tests | 8 passed |
+| Gitleaks secret scanning | PASS |
+| Hadolint Dockerfile linting | PASS |
+| Docker image build | PASS |
+| Trivy vulnerability scanning | PASS |
+| Offline AI inference | PASS |
+| End-to-end cloud deployment | PASS |
+| Docker Compose execution | PASS |
+| Container runtime security | PASS |
+| Discord failure notifications | PASS |
+| External outage and recovery detection | PASS |
+| Final main branch CI approval | PASS |
+
+### Supporting Evidence
+
+- [Merged Project Pull Request #6](https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6)
+- [Initial Failed Vulnerability Scan](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46211359849)
+- [Successful Vulnerability Remediation](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46212554053)
+- [Integrated Deployment CI Validation](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46220224990)
+- [Final Main Branch CI Validation](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971)
+
+### Local Application Validation
+
+With the application virtual environment activated and
+the required test dependencies installed, execute the
+following command from the repository root:
+
+    make check
+
+This performs Python static analysis and application unit
+testing. Full container builds, security scanning, and
+offline inference validation are performed through
+GitHub Actions.
+
+### Project Scope
+
+This project is an educational proof of concept and is
+not intended for production use. Implementation decisions,
+security considerations, known limitations, and reproduction
+instructions are documented in the MkDocs project
+documentation.
+
 ## Week 4
 
 - [x] Assignment W4.1: VM on local machine via Makefile
@@ -110,11 +229,11 @@ github id: vrideauxx<br/>
   * [x] Pick a hypervisor (VirtualBox, VMware, Hyper-V, Multipass). [Which?]
   * [x] Create and start a minimal VM (e.g., Ubuntu 22.04).
   * [x] Capture proof of login with a terminal screenshot (≤ 800×600 px) showing your prompt and a command.
-  * [x] Write/update the tutorial in [assignments/week2/local-vm.md](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/week2/backup.md) and save the screenshot as [assignments/week2/vm-login.png](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/week2/vm-login.png).
+  * [x] Write/update the tutorial in [assignments/week2/local-vm.md](assignments/week2/local-vm) and save the screenshot as [assignments/week2/vm-login.png](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/week2/vm-login.png).
 
 
 * [x] Assignment W2.5: Project proposal (Due Sep 10, 2026, 9am)
-  * [ ] Start working towards a project proposal and fill out administrative fields and text.[Project](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/project.md) 
+  * [x] Start working towards a project proposal and fill out administrative fields and text. [Project Documentation](docs/project/project.md) 
 
 
 # Week 1
@@ -128,7 +247,7 @@ github id: vrideauxx<br/>
 
 
 * [x] Assignment W1.3: Look over the assignment sections
-  * [x} Review all sections under ASSIGNMENTS (Overview and weekly sections).
+  * [x] Review all sections under ASSIGNMENTS (Overview and weekly sections).
 
 
 * [x] Assignment W1.4: Create class accounts 
