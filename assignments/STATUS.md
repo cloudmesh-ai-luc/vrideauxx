@@ -627,6 +627,8 @@ Remaining activities focus on documentation and final submission:
   where checking for a nonexistent VM caused an HTTP 404
   error rather than returning `False`.
 
+- **December 2 update:** Completed broader validation with 52 passing unit tests and submitted [PR #189](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/189) against `dev3`.
+
 - Corrected the implementation to use `get_server_id()`
   while preserving exception handling for API failures.
 
@@ -685,6 +687,37 @@ Remaining activities focus on documentation and final submission:
   bug-fix commit.
 - Raw smoke test results, analysis, and individual
   submission links remain pending.
+
+**December 2, 2026**
+
+#### OpenStack Cloud — Chameleon
+
+- **Completed:** Updated `_vm_exists()` to use `chi.server.get_server_id()` and distinguish nonexistent VMs from API lookup failures.
+- **Testing:** Added three regression tests and updated the Chameleon lease-test fixture to support the new lookup behavior.
+- **Results:** 52 unit tests passed in 5.20 seconds.
+- **Branch:** `fix/chameleon-vm-exists`
+- **Pull Request:** [PR #189 — Fix Chameleon VM existence checks and update unit tests](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/189).
+- **Status:** Submitted for review against `dev3`. Live Chameleon provisioning remains unverified due to previously encountered OpenStack scheduling failures.
+
+#### Public Cloud — AWS
+
+- Selected AWS as the public-cloud provider.
+- Completed AWS VM existence-check error handling improvements.
+- Added regression and parameterized unit tests.
+- Verified 29 passing tests and 1 skipped test.
+- [PR #191 — AWS VM existence checks](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/191) submitted against `dev3`.
+- Live AWS testing and formal smoke-test submission remain pending.
+- Detailed implementation and testing results are documented in the December 2 provider update.
+
+
+#### LLM-Assisted Development and Verification
+
+- Used LLM to review the Chameleon and AWS provider implementations, investigate error handling, and develop focused regression tests.
+- Reviewed proposed changes against existing provider code and shared dependencies.
+- Identified and corrected an outdated Chameleon test fixture that caused an infinite loop during testing.
+- Verified proposed fixes through local pytest execution before submitting pull requests.
+- Kept changes provider-specific to minimize regression risks.
+
 * due Thus Dec 10: 
     * What concrete progress did you make in your local cloud
        * include urls to pull requests and/or issues
@@ -695,7 +728,6 @@ Remaining activities focus on documentation and final submission:
      * What progress have you made in your public cloud such as aws, azure, gcp
         * include urls to pull requests and/or issues
         * include the link to your smoke test results in cloudmesh-ai-vm-results
-
 
 * **Branch Sync & Smoke Testing:** Keeping local repository synchronized with upstream `dev3` (including recent merges such as PR #119) and running existing smoke tests alongside provider `pytest` suites.
 * **LLM-Assisted Review & Issue Verification:** Reviewing `dev3` provider modules with an LLM to identify targeted improvements, checking open/closed issues and PRs in `https://github.com/cloudmesh-ai/cloudmesh-ai-vm` to prevent duplicates, and filing unique issues where needed.
@@ -740,15 +772,23 @@ Remaining activities focus on documentation and final submission:
 ### Cloudmesh-ai-vm (Flexible / Milestone-Based Allocation)
 
 * **Weekly Target:** ~4–6 hours/week total across all three providers (scaled dynamically by open issue availability, PR scope, and competing end-of-semester exam/schedule commitments; front-loaded earlier in the week where possible).
-* **Provider 1 — WSL2:**
-  * **Planned Hours:** ~1–2 hours/week (variable; Nov 14–18 focus)
-  * **Status:** Syncing with `dev3`, verifying local `Wsl2Manager.py` cleanup and smoke/`pytest` checks, and preparing a focused PR.
-* **Provider 2 — Multipass:**
-  * **Planned Hours:** ~1–2 hours/week (variable; Nov 14–18 focus)
-  * **Status:** Credential tests working; running `dev3` smoke tests and checking open Multipass issues for small PR contributions.
-* **Provider 3 — Chameleon Cloud:**
-  * **Planned Hours:** ~1–2 hours/week (variable; Nov 14–18 focus)
-  * **Status:** Credential tests working; auditing `dev3` provider code and open issues to submit incremental PRs.
+
+* **Provider 1 — Multipass (Local):**
+  * Previous unit testing: 27 passed.
+  * [PR #180](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/180) submitted and subsequently closed without merging.
+  * Live smoke testing remains pending.
+
+* **Provider 2 — Chameleon (OpenStack):**
+  * Completed VM existence-check corrections and regression tests.
+  * 52 unit tests passed.
+  * [PR #189](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/189) submitted against `dev3`.
+  * Live provisioning remains blocked by infrastructure scheduling failures.
+
+* **Provider 3 — AWS (Public Cloud):**
+  * Completed VM existence-check error handling improvements.
+  * 29 tests passed, 1 skipped.
+  * [PR #191](https://github.com/cloudmesh-ai/cloudmesh-ai-vm/pull/191) submitted against `dev3`.
+  * AWS account setup and live smoke testing remain pending.
 
 ### Project: Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline (Flexible / Milestone-Based Allocation)
 
