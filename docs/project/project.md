@@ -1,5 +1,5 @@
 
-# Project Proposal: Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline
+# Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline
 
 > A production-inspired, end-to-end CI/CD pipeline demonstrating modern DevSecOps practices, software supply-chain security, and automated cloud deployment.
 
