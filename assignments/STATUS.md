@@ -718,16 +718,84 @@ Remaining activities focus on documentation and final submission:
 - Verified proposed fixes through local pytest execution before submitting pull requests.
 - Kept changes provider-specific to minimize regression risks.
 
-* due Thus Dec 10: 
-    * What concrete progress did you make in your local cloud
-       * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-    * What progress have you made in chameleon and/or jetstream
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
-     * What progress have you made in your public cloud such as aws, azure, gcp
-        * include urls to pull requests and/or issues
-        * include the link to your smoke test results in cloudmesh-ai-vm-results
+# Jetstream2 CMX Smoke Test — December 3, 2026
+
+## Environment
+
+- Operating system: Windows, Git Bash
+- Cloudmesh branch: `class`
+- Cloud provider: Jetstream2
+- Python: 3.15 virtual environment
+- Image: `Featured-Minimal-Ubuntu24`
+- Flavor: `m3.small`
+- Test VM: `smoke-vrid-dec03`
+
+## Test Results
+
+| Operation | Result |
+|---|---|
+| CMX authentication | PASS |
+| List available VMs | PASS |
+| List images | PASS |
+| List flavors | PASS |
+| Create temporary VM | PASS |
+| Verify ACTIVE state | PASS |
+| Assign floating IP | PASS |
+| Retrieve VM information | PASS |
+| SSH connectivity using configured private key | PASS |
+| Execute remote `uptime` command | PASS |
+| Delete temporary VM | PASS |
+| Verify VM removal | PASS |
+
+## Commands Used
+
+```bash
+cmx vm --cloud jetstream list
+cmx vm --cloud jetstream flavor
+cmx vm --cloud jetstream image
+cmx vm --cloud jetstream start smoke-vrid-dec03 --ip yes
+cmx vm --cloud jetstream info smoke-vrid-dec03
+
+ssh -o BatchMode=yes \
+    -o ConnectTimeout=10 \
+    -o IdentitiesOnly=yes \
+    -o StrictHostKeyChecking=yes \
+    -i ~/.ssh/privatekey \
+    ubuntu@149.165.149.158 uptime
+
+cmx vm --cloud jetstream delete smoke-vrid-dec03
+cmx vm --cloud jetstream list
+```
+
+## Issues Encountered
+
+The CMX start operation successfully provisioned the VM and assigned
+a floating IP but aborted during automatic SSH verification.
+
+The OpenStack CLI subprocess reported:
+- Missing Unix-specific `fcntl` module on Windows.
+- Missing `auth-url` for password authentication.
+
+Direct SSH using the configured private key succeeded, and the
+remote `uptime` command executed successfully.
+
+## Cleanup
+
+The temporary smoke-test instance was deleted.
+
+A final CMX VM listing confirmed:
+- `smoke-vrid-dec03` was no longer present.
+- The existing project VM `secure-ai-devops` remained shelved.
+
+## Conclusion
+
+Manual CMX provider smoke testing successfully verified Jetstream2
+provisioning, VM discovery, floating IP assignment, SSH connectivity,
+remote command execution, and VM deletion.
+
+The repository's automated Jetstream2 pytest lifecycle test was not
+executed. CMX automatic SSH verification encountered a Windows
+OpenStack CLI compatibility/configuration issue.
 
 * **Branch Sync & Smoke Testing:** Keeping local repository synchronized with upstream `dev3` (including recent merges such as PR #119) and running existing smoke tests alongside provider `pytest` suites.
 * **LLM-Assisted Review & Issue Verification:** Reviewing `dev3` provider modules with an LLM to identify targeted improvements, checking open/closed issues and PRs in `https://github.com/cloudmesh-ai/cloudmesh-ai-vm` to prevent duplicates, and filing unique issues where needed.
