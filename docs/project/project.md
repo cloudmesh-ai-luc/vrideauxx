@@ -312,7 +312,58 @@ cmx vm --cloud jetstream info secure-ai-devops
 
 After unshelving, confirm the active state, current floating IP, Docker health and Nginx status before resuming monitoring. If the IP changed, update the monitor and verify the SSH host identity. After the final demonstration, preserve evidence and release cloud resources according to course guidance; delete the monitor or leave it paused when the VM is no longer in use.
 
-## Validation results and evidence
+## Challenges, resolutions and changes from the proposal
+
+| Challenge or original assumption | Resolution and rationale |
+|---|---|
+| Chameleon provisioning | After correcting a VM existence-check issue, provisioning still failed with a scheduler error indicating no valid host. Jetstream2 was selected instead and successfully provisioned through CMX. Provider contributions are documented separately. |
+| External AI API | Hosted inference encountered billing requirements. Self-hosted DistilBERT ONNX removed runtime API credentials and enabled offline inference using the available CPU VM. |
+| Multiple cloud providers | The revised project requirement allowed CMX with one non-local provider; Jetstream2 satisfies that selected scope. |
+| Initial Trivy failure | Three HIGH-severity findings were identified. The Debian `libzstd1` package was updated and unnecessary setuptools removed. Dependency consistency was checked, and the security gate passed without reducing severity enforcement. |
+| UptimeRobot HTTP 405 | Logs showed HEAD requests reaching a GET-only FastAPI endpoint. Nginx now forwards allowed monitoring requests as GET while retaining the allowlist and other restrictions. |
+| Automatic deployment on merge | A manually initiated but automatically CI-gated local release avoids placing cloud credentials in GitHub or maintaining a dedicated runner. |
+| GitHub branch protection | Course repository administration was unavailable to the student. The deployment gate blocks unapproved releases but does not prevent merging a failed revision; repository-level restrictions require an authorized administrator. |
+
+The monitoring objectives from the proposal, including UptimeRobot and Discord notifications, were retained and validated. Changes in hosting, AI inference and deployment initiation reflect the available course resources and the non-production scope.
+
+## Limitations and future work
+
+- This project is an educational demonstration and is not intended for production use. 
+- Deployment is not fully unattended; it requires a locally authenticated CMX environment and a deliberate command.
+- CI validates an image built from the approved revision; the remote build is not guaranteed to be the identical scanned artifact. Production promotion would use a scanned immutable image digest and provenance verification.
+- Rollback logic is present but its failure path has not been intentionally tested. Container replacement can introduce a brief outage; this is not a zero-downtime release design.
+- The monitoring setup script has not been tested on a fresh VM. The IPv4 allowlist requires maintenance, and monitoring is paused when compute resources are intentionally shelved.
+- The public monitoring endpoint uses HTTP without TLS; only non-sensitive liveness information is exposed. The inference API is restricted to trusted local/SSH access and does not implement application-level authentication. Query text should not contain sensitive data; URL parameters may appear in access logs.
+- Liveness monitoring does not continuously verify model readiness or classification quality. Production monitoring would add readiness checks, metrics, alert escalation and secure logging.
+- Branch protection requires administrator permissions. CI failure alerts currently exclude PR-triggered runs, and stage-based explanations are not automated root-cause analysis of raw logs.
+- This proof of concept does not provide production availability guarantees, exhaustive vulnerability coverage or comprehensive model-accuracy validation.
+
+## Conclusion
+
+The project demonstrates the integration of AI, cloud computing and DevSecOps using a working REST microservice rather than an isolated pipeline example. The application performed real CPU-based inference on Jetstream2, CI detected and rejected a vulnerable revision, remediation passed subsequent scans, and the deployment gate rejected both failed and incomplete CI runs. External monitoring and Discord notifications were verified through a real, controlled service interruption and recovery. Docker Compose and runtime restrictions were also validated.
+
+The resulting implementation demonstrates security controls that have been exercised with both success and failure cases, while preserving the distinction between an academic proof of concept and a production-ready deployment system.
+
+### LLM-assisted development
+
+LLMs were used for implementation planning, coding assistance, troubleshooting, test design and documentation assistance. Generated changes were applied locally, with actual CI results, terminal output, cloud deployment checks and monitoring events used to evaluate and validate the implementation. The daily progress record provides additional details about this process.
+
+### References
+
+- [Cloudmesh AI VM](https://github.com/cloudmesh-ai/cloudmesh-ai-vm)
+- [Jetstream2 documentation](https://docs.jetstream-cloud.org/)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [DistilBERT SST-2 model](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) and [ONNX Runtime](https://onnxruntime.ai/)
+- [GitHub Actions](https://docs.github.com/en/actions)
+- [Docker](https://docs.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
+- [Gitleaks](https://github.com/gitleaks/gitleaks), [Ruff](https://github.com/astral-sh/ruff), [Pytest](https://docs.pytest.org/), [Hadolint](https://github.com/hadolint/hadolint) and [Trivy](https://trivy.dev/)
+- [Nginx reverse proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
+- [UptimeRobot](https://uptimerobot.com/) and [official IPv4 monitoring list](https://cdn.uptimerobot.com/api/IPv4.txt)
+- [Discord webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
+- [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
+
+
+### Appendix A — Validation Results and Supporting Evidence
 
 ### Application and deployment
 
@@ -372,53 +423,3 @@ Screenshots of Discord alerts, the monitoring dashboard and terminal results wer
 | Final pull request | [Merged PR #6](https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6) · [PR CI run 46336876198](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46336876198) |
 | Final implementation | [Commit f3d5eab](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b) · [Main CI run 46337709971](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971) |
 | Detailed daily project record | [STATUS.md](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/STATUS.md) |
-
-## Challenges, resolutions and changes from the proposal
-
-| Challenge or original assumption | Resolution and rationale |
-|---|---|
-| Chameleon provisioning | After correcting a VM existence-check issue, provisioning still failed with a scheduler error indicating no valid host. Jetstream2 was selected instead and successfully provisioned through CMX. Provider contributions are documented separately. |
-| External AI API | Hosted inference encountered billing requirements. Self-hosted DistilBERT ONNX removed runtime API credentials and enabled offline inference using the available CPU VM. |
-| Multiple cloud providers | The revised project requirement allowed CMX with one non-local provider; Jetstream2 satisfies that selected scope. |
-| Initial Trivy failure | Three HIGH-severity findings were identified. The Debian `libzstd1` package was updated and unnecessary setuptools removed. Dependency consistency was checked, and the security gate passed without reducing severity enforcement. |
-| UptimeRobot HTTP 405 | Logs showed HEAD requests reaching a GET-only FastAPI endpoint. Nginx now forwards allowed monitoring requests as GET while retaining the allowlist and other restrictions. |
-| Automatic deployment on merge | A manually initiated but automatically CI-gated local release avoids placing cloud credentials in GitHub or maintaining a dedicated runner. |
-| GitHub branch protection | Course repository administration was unavailable to the student. The deployment gate blocks unapproved releases but does not prevent merging a failed revision; repository-level restrictions require an authorized administrator. |
-
-The monitoring objectives from the proposal, including UptimeRobot and Discord notifications, were retained and validated. Changes in hosting, AI inference and deployment initiation reflect the available course resources and the non-production scope.
-
-## Limitations and future work
-
-- This project is an educational demonstration and is not intended for production use. 
-- Deployment is not fully unattended; it requires a locally authenticated CMX environment and a deliberate command.
-- CI validates an image built from the approved revision; the remote build is not guaranteed to be the identical scanned artifact. Production promotion would use a scanned immutable image digest and provenance verification.
-- Rollback logic is present but its failure path has not been intentionally tested. Container replacement can introduce a brief outage; this is not a zero-downtime release design.
-- The monitoring setup script has not been tested on a fresh VM. The IPv4 allowlist requires maintenance, and monitoring is paused when compute resources are intentionally shelved.
-- The public monitoring endpoint uses HTTP without TLS; only non-sensitive liveness information is exposed. The inference API is restricted to trusted local/SSH access and does not implement application-level authentication. Query text should not contain sensitive data; URL parameters may appear in access logs.
-- Liveness monitoring does not continuously verify model readiness or classification quality. Production monitoring would add readiness checks, metrics, alert escalation and secure logging.
-- Branch protection requires administrator permissions. CI failure alerts currently exclude PR-triggered runs, and stage-based explanations are not automated root-cause analysis of raw logs.
-- This proof of concept does not provide production availability guarantees, exhaustive vulnerability coverage or comprehensive model-accuracy validation.
-
-## Conclusion
-
-The project demonstrates the integration of AI, cloud computing and DevSecOps using a working REST microservice rather than an isolated pipeline example. The application performed real CPU-based inference on Jetstream2, CI detected and rejected a vulnerable revision, remediation passed subsequent scans, and the deployment gate rejected both failed and incomplete CI runs. External monitoring and Discord notifications were verified through a real, controlled service interruption and recovery. Docker Compose and runtime restrictions were also validated.
-
-The resulting implementation demonstrates security controls that have been exercised with both success and failure cases, while preserving the distinction between an academic proof of concept and a production-ready deployment system.
-
-### LLM-assisted development
-
-LLMs were used for implementation planning, coding assistance, troubleshooting, test design and documentation assistance. Generated changes were applied locally, with actual CI results, terminal output, cloud deployment checks and monitoring events used to evaluate and validate the implementation. The daily progress record provides additional details about this process.
-
-### References
-
-- [Cloudmesh AI VM](https://github.com/cloudmesh-ai/cloudmesh-ai-vm)
-- [Jetstream2 documentation](https://docs.jetstream-cloud.org/)
-- [FastAPI](https://fastapi.tiangolo.com/)
-- [DistilBERT SST-2 model](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english) and [ONNX Runtime](https://onnxruntime.ai/)
-- [GitHub Actions](https://docs.github.com/en/actions)
-- [Docker](https://docs.docker.com/) and [Docker Compose](https://docs.docker.com/compose/)
-- [Gitleaks](https://github.com/gitleaks/gitleaks), [Ruff](https://github.com/astral-sh/ruff), [Pytest](https://docs.pytest.org/), [Hadolint](https://github.com/hadolint/hadolint) and [Trivy](https://trivy.dev/)
-- [Nginx reverse proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
-- [UptimeRobot](https://uptimerobot.com/) and [official IPv4 monitoring list](https://cdn.uptimerobot.com/api/IPv4.txt)
-- [Discord webhooks](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
-- [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
