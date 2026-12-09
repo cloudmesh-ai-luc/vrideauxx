@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-RRUN apt-get update \
+RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libzstd1=1.5.7+dfsg-1+deb13u1 \
         libc-bin=2.41-12+deb13u6 \
