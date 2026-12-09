@@ -6,15 +6,14 @@ ENV PYTHONUNBUFFERED=1 \
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-RUN apt-get update \
+RRUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libzstd1=1.5.7+dfsg-1+deb13u1 \
-    && apt-get install -y --only-upgrade --no-install-recommends \
-        libc-bin \
-        libc6 \
-        libssl3t64 \
-        openssl \
-        openssl-provider-legacy \
+        libc-bin=2.41-12+deb13u6 \
+        libc6=2.41-12+deb13u6 \
+        libssl3t64=3.5.10-1~deb13u1 \
+        openssl=3.5.10-1~deb13u1 \
+        openssl-provider-legacy=3.5.10-1~deb13u1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
