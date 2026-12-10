@@ -1,4 +1,3 @@
-
 # Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline
 
 > A production-inspired, end-to-end CI/CD pipeline demonstrating modern DevSecOps practices, software supply-chain security, and automated cloud deployment.
@@ -16,117 +15,27 @@ The final implementation was merged into `main` through [PR #6](https://github.c
 
 ### Development and deployment workflow
 
-<!-- comp488-evidence:architecture-ci:start -->
+
 ![CI checks and manually initiated, commit-gated deployment](images/architecture-ci.svg)
 
 *CI checks and manually initiated, commit-gated deployment.*
-<!-- comp488-evidence:architecture-ci:end -->
-
-```text
-Developer workstation
-  make check -> commit / push / pull request
-                       |
-                       v
-             GitHub Actions CI
-             1. Gitleaks secret scanning
-             2. Ruff static analysis
-             3. Pytest unit tests
-             4. Hadolint Dockerfile linting
-             5. Docker image build
-             6. Trivy vulnerability scan
-             7. Offline AI inference test
-                       |
-              +--------+--------+
-              |                 |
-            FAILURE          SUCCESS
-              |                 |
-              v                 v
-       Discord CI alert   Local deployment command
-       (non-PR events)      verify_ci.py checks SHA
-       Deployment blocked       |
-                                v
-                       Cloudmesh CMX discovers VM
-                                |
-                       SSH / committed source archive
-                                |
-                                v
-                        Jetstream2 Ubuntu VM
-                     Build commit-tagged image
-                     Offline inference validation
-                     Replace container + health check
-                     Validate live inference
-                     Attempt rollback on failure
-```
 
 The deployment command is manually initiated. A successful merge or CI run does not itself trigger cloud deployment. The gate checks the exact requested Git commit's push-triggered CI run and its required steps before connecting to the VM.
 
 ### Runtime and monitoring architecture
 
-<!-- comp488-evidence:architecture-runtime:start -->
 ![Restricted runtime access, external liveness monitoring and alerts](images/architecture-runtime.svg)
 
 *Restricted runtime access, external liveness monitoring and alerts.*
-<!-- comp488-evidence:architecture-runtime:end -->
 
-```text
-Developer (trusted SSH access)
-             |
-             v
-   +------------------- Jetstream2 VM -------------------+
-   |                                                      |
-   |  SSH tunnel --> 127.0.0.1:8000                        |
-   |                      |                               |
-   |              Hardened Docker container               |
-   |              FastAPI + ONNX Runtime                  |
-   |              DistilBERT model (CPU)                   |
-   |                      ^                               |
-   |                      | GET /health                   |
-   |                Nginx reverse proxy                   |
-   |                TCP 80, /health only                  |
-   |                Monitoring IPv4 allowlist             |
-   +----------------------^-------------------------------+
-                          |
-               Jetstream2 security group
-                          |
-                    UptimeRobot
-                 HEAD /health, every 5 min
-                          |
-                Down / recovery events
-                          v
-                    Discord channel
-                          ^
-                          |
-                  GitHub Actions CI alerts
-```
 
 Port 8000 is bound to the VM's loopback interface and is not opened in the cloud firewall. Incoming IPv4 HTTP connections are permitted to Nginx on port 80; Nginx restricts `/health` to localhost and UptimeRobot's published IPv4 addresses. All other proxy paths return HTTP 404. The external endpoint carries only non-sensitive liveness information over HTTP.
 
 ### AI request data flow
 
-<!-- comp488-evidence:architecture-inference:start -->
 ![Input validation, offline model inference and JSON response](images/architecture-inference.svg)
 
 *Input validation, offline model inference and JSON response.*
-<!-- comp488-evidence:architecture-inference:end -->
-
-```text
-POST /analyze?text=...
-        |
-        v
-FastAPI input validation (1-2000 characters; nonblank)
-        |
-        v
-Tokenizer (maximum 512 tokens)
-        |
-        v
-DistilBERT ONNX inference on CPU
-        |
-        v
-Softmax -> label and rounded confidence
-        |
-        v
-Structured JSON response
-```
 
 ## Technology stack and repository layout
 
@@ -426,8 +335,6 @@ Selected monitoring log events (UTC, November 30; evening of November 29 local t
 | 01:33 | Local health returned HTTP 200 after restart |
 | 01:37 | UptimeRobot received HTTP 200, confirming external recovery |
 
-Screenshots of Discord alerts, the monitoring dashboard and terminal results were collected during testing. The documentation update does not embed screenshots that have not yet been selected and reviewed for sensitive information.
-
 ### Repository evidence
 
 | Evidence | Link |
@@ -442,7 +349,9 @@ Screenshots of Discord alerts, the monitoring dashboard and terminal results wer
 | Final implementation | [Commit f3d5eab](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b) · [Main CI run 46337709971](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971) |
 | Detailed daily project record | [STATUS.md](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/STATUS.md) |
 
-<!-- comp488-evidence:repository-links:start -->
+Selected screenshots and supporting visual evidence are
+provided in Appendix B.
+
 **December 9, 2026 — continuous security validation**
 
 A documentation-only commit triggered CI and detected eight HIGH-severity findings across three distinct vulnerabilities in Debian libc and OpenSSL packages. Patched dependency versions were pinned to satisfy Hadolint. The corrected Dockerfile subsequently passed all seven required CI stages, including Trivy and offline inference. This validates the rebuilt CI image; it does not claim another cloud deployment.
@@ -454,4 +363,104 @@ A documentation-only commit triggered CI and detected eight HIGH-severity findin
 | Offline model inference: positive 0.9999, negative 0.9996 | [CI job logs](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308289/job/148690927562) |
 | Intentional CI failure and Discord notification | [Notification test workflow](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46323396959) |
 | Documentation publishing | [Successful publish-docs workflow](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308232) |
-<!-- comp488-evidence:repository-links:end -->
+
+## Appendix B — Visual Validation Evidence
+
+The following screenshots provide supporting visual evidence
+of application validation, CI security enforcement, repository
+integration, and operational monitoring.
+
+### Local Application Validation
+
+![Local Ruff and Pytest validation](images/local-tests.png)
+
+*Local execution of `make check`, demonstrating successful
+Ruff validation and eight passing application unit tests.*
+
+### Continuous Integration and Security Validation
+
+#### Initial CI Failure
+
+![Initial CI failure](images/trivy-failure.png)
+
+*CI run #21 failed during security validation, demonstrating
+the enforcement of the pipeline's security requirements.*
+
+#### Successful Validation Following Remediation
+
+![Successful CI following remediation](images/trivy-remediation.png)
+
+*CI run #23 demonstrates successful pipeline execution
+following vulnerability remediation.*
+
+#### Successful Integrated CI Pipeline
+
+![Successful DevSecOps CI pipeline](images/ci-success.png)
+
+*CI run #35 successfully validates the merged implementation
+on the main branch.*
+
+#### Automated CI Failure Notification
+
+![Discord CI failure notification](images/discord-ci-failure.png)
+
+*An intentional unit test failure triggers an automated
+Discord notification identifying the failed stage and
+indicating that deployment is not approved.*
+
+### Operational Monitoring and Incident Response
+
+#### Initial HTTP 405 Failure and Recovery
+
+![HTTP 405 failure and recovery](images/discord-http405-recovery.png.png)
+
+*UptimeRobot detects a monitoring compatibility issue.
+Recovery is confirmed following correction of the
+Nginx reverse proxy configuration.*
+
+#### Controlled Application Outage
+
+![UptimeRobot outage detection](images/monitoring-outage-confirmed.png)
+
+*UptimeRobot detects the deliberate interruption of the
+application container during incident response testing.*
+
+#### Service Restoration
+
+![UptimeRobot service restoration](images/monitoring-restored.png)
+
+*External monitoring confirms that application availability
+has been restored following the container restart.*
+
+#### Automated Outage and Recovery Notifications
+
+![Discord outage and recovery notifications](images/discord-http502-recovery.png.png)
+
+*Discord receives both the HTTP 502 downtime alert and
+the subsequent service recovery notification.*
+
+#### Incident Activity Log
+
+![UptimeRobot incident activity log](images/monitoring-activity-log.png.png)
+
+*The activity log confirms external failure detection,
+incident verification, service recovery, and successful
+Discord notification delivery.*
+
+### Repository Integration
+
+#### Final Project Pull Request
+
+![Final project pull request summary](images/project-merged.png)
+
+*Pull Request #6 documents the implemented features,
+validation results, deployment controls, and project scope.*
+
+#### Implementation History and Successful Merge
+
+![Implementation history and successful merge](images/project-merged-2.png)
+
+*The commit history demonstrates incremental implementation,
+security remediation, CI deployment gate integration,
+monitoring configuration, and successful integration
+into the main branch.*
