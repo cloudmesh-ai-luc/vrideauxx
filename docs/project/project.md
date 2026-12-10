@@ -16,6 +16,12 @@ The final implementation was merged into `main` through [PR #6](https://github.c
 
 ### Development and deployment workflow
 
+<!-- comp488-evidence:architecture-ci:start -->
+![CI checks and manually initiated, commit-gated deployment](images/architecture-ci.svg)
+
+*CI checks and manually initiated, commit-gated deployment.*
+<!-- comp488-evidence:architecture-ci:end -->
+
 ```text
 Developer workstation
   make check -> commit / push / pull request
@@ -56,6 +62,12 @@ The deployment command is manually initiated. A successful merge or CI run does 
 
 ### Runtime and monitoring architecture
 
+<!-- comp488-evidence:architecture-runtime:start -->
+![Restricted runtime access, external liveness monitoring and alerts](images/architecture-runtime.svg)
+
+*Restricted runtime access, external liveness monitoring and alerts.*
+<!-- comp488-evidence:architecture-runtime:end -->
+
 ```text
 Developer (trusted SSH access)
              |
@@ -90,6 +102,12 @@ Developer (trusted SSH access)
 Port 8000 is bound to the VM's loopback interface and is not opened in the cloud firewall. Incoming IPv4 HTTP connections are permitted to Nginx on port 80; Nginx restricts `/health` to localhost and UptimeRobot's published IPv4 addresses. All other proxy paths return HTTP 404. The external endpoint carries only non-sensitive liveness information over HTTP.
 
 ### AI request data flow
+
+<!-- comp488-evidence:architecture-inference:start -->
+![Input validation, offline model inference and JSON response](images/architecture-inference.svg)
+
+*Input validation, offline model inference and JSON response.*
+<!-- comp488-evidence:architecture-inference:end -->
 
 ```text
 POST /analyze?text=...
@@ -363,7 +381,7 @@ LLMs were used for implementation planning, coding assistance, troubleshooting, 
 - [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
 
 
-### Appendix A — Validation Results and Supporting Evidence
+## Appendix A — Validation Results and Supporting Evidence
 
 ### Application and deployment
 
@@ -423,3 +441,17 @@ Screenshots of Discord alerts, the monitoring dashboard and terminal results wer
 | Final pull request | [Merged PR #6](https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6) · [PR CI run 46336876198](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46336876198) |
 | Final implementation | [Commit f3d5eab](https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b) · [Main CI run 46337709971](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971) |
 | Detailed daily project record | [STATUS.md](https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/STATUS.md) |
+
+<!-- comp488-evidence:repository-links:start -->
+**December 9, 2026 — continuous security validation**
+
+A documentation-only commit triggered CI and detected eight HIGH-severity findings across three distinct vulnerabilities in Debian libc and OpenSSL packages. Patched dependency versions were pinned to satisfy Hadolint. The corrected Dockerfile subsequently passed all seven required CI stages, including Trivy and offline inference. This validates the rebuilt CI image; it does not claim another cloud deployment.
+
+| Additional evidence | Repository link |
+| --- | --- |
+| Updated vulnerability findings | [DevSecOps CI run #42](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48401704048) |
+| Successful remediation and full CI validation | [DevSecOps CI run #45](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308289) |
+| Offline model inference: positive 0.9999, negative 0.9996 | [CI job logs](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308289/job/148690927562) |
+| Intentional CI failure and Discord notification | [Notification test workflow](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46323396959) |
+| Documentation publishing | [Successful publish-docs workflow](https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308232) |
+<!-- comp488-evidence:repository-links:end -->
