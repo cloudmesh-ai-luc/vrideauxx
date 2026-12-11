@@ -1,0 +1,2193 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Project - vrideauxx Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#secure-ai-powered-rest-microservice-with-automated-devsecops-pipeline" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="vrideauxx Documentation" class="md-header__button md-logo" aria-label="vrideauxx Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            vrideauxx Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Project
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="vrideauxx Documentation" class="md-nav__button md-logo" aria-label="vrideauxx Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    vrideauxx Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#development-and-deployment-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development and deployment workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-and-monitoring-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime and monitoring architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-request-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI request data flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack-and-repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology stack and repository layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rest-api-and-ai-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REST API and AI implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devsecops-and-deployment-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevSecOps and deployment controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DevSecOps and deployment controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#continuous-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deployment-approval-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment approval and rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observability-and-incident-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability and incident reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduction-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduction guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reproduction guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-application-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local application validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-provisioning-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud provisioning and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-monitoring-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External monitoring setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#challenges-resolutions-and-changes-from-the-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Challenges, resolutions and changes from the proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations-and-future-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations and future work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conclusion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llm-assisted-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM-assisted development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-validation-results-and-supporting-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — Validation Results and Supporting Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix A — Validation Results and Supporting Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitoring-and-notification-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring and notification tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repository-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-visual-validation-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Visual Validation Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B — Visual Validation Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-application-validation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Application Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#continuous-integration-and-security-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous Integration and Security Validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Continuous Integration and Security Validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initial-ci-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial CI Failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#successful-validation-following-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Validation Following Remediation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#successful-integrated-ci-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Integrated CI Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-ci-failure-notification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated CI Failure Notification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-monitoring-and-incident-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Monitoring and Incident Response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operational Monitoring and Incident Response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initial-http-405-failure-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial HTTP 405 Failure and Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlled-application-outage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled Application Outage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-restoration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Restoration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-outage-and-recovery-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated Outage and Recovery Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incident-activity-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incident Activity Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repository-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Repository Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-project-pull-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project Pull Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-history-and-successful-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation History and Successful Merge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#development-and-deployment-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Development and deployment workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-and-monitoring-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime and monitoring architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-request-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI request data flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#technology-stack-and-repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Technology stack and repository layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rest-api-and-ai-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        REST API and AI implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#devsecops-and-deployment-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DevSecOps and deployment controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DevSecOps and deployment controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#continuous-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deployment-approval-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment approval and rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observability-and-incident-reporting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability and incident reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduction-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduction guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reproduction guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-application-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local application validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloud-provisioning-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloud provisioning and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-monitoring-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External monitoring setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle-and-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle and cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#challenges-resolutions-and-changes-from-the-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Challenges, resolutions and changes from the proposal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations-and-future-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations and future work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Conclusion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llm-assisted-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM-assisted development
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-validation-results-and-supporting-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix A — Validation Results and Supporting Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix A — Validation Results and Supporting Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#application-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitoring-and-notification-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring and notification tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repository-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-visual-validation-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix B — Visual Validation Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix B — Visual Validation Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-application-validation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local Application Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#continuous-integration-and-security-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Continuous Integration and Security Validation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Continuous Integration and Security Validation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initial-ci-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial CI Failure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#successful-validation-following-remediation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Validation Following Remediation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#successful-integrated-ci-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Successful Integrated CI Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-ci-failure-notification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated CI Failure Notification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-monitoring-and-incident-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Monitoring and Incident Response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operational Monitoring and Incident Response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#initial-http-405-failure-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial HTTP 405 Failure and Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controlled-application-outage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controlled Application Outage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#service-restoration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service Restoration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automated-outage-and-recovery-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automated Outage and Recovery Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incident-activity-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incident Activity Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repository-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository Integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Repository Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-project-pull-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Project Pull Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-history-and-successful-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation History and Successful Merge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="secure-ai-powered-rest-microservice-with-automated-devsecops-pipeline">Secure AI-Powered REST Microservice with Automated DevSecOps Pipeline</h1>
+<blockquote>
+<p>A production-inspired, end-to-end CI/CD pipeline demonstrating modern DevSecOps practices, software supply-chain security, and automated cloud deployment.</p>
+</blockquote>
+<h2 id="project-overview">Project Overview</h2>
+<p>This project demonstrates how cloud infrastructure, artificial intelligence and DevSecOps can be integrated into a small, reproducible service. Rather than building a complex application, the emphasis is on the lifecycle of a REST microservice: validating source changes, identifying security vulnerabilities before deployment, deploying an approved revision to cloud infrastructure, and monitoring the running service.</p>
+<h2 id="project-objectives">Project Objectives</h2>
+<p>The application accepts text and returns a sentiment classification (<code>POSITIVE</code> or <code>NEGATIVE</code>) and the model's confidence. A pretrained DistilBERT model runs locally inside the Docker image using ONNX Runtime. Cloudmesh CMX manages the Jetstream2 VM; GitHub Actions performs CI, and a local deployment script checks CI approval before deploying over SSH. Nginx, UptimeRobot and Discord provide restricted external monitoring and failure reporting.</p>
+<p>The final implementation was merged into <code>main</code> through <a href="https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6">PR #6</a>. All seven required CI stages passed for implementation commit <a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b"><code>f3d5eab</code></a>. End-to-end cloud deployment was demonstrated on November 28; monitoring and final repository integration were validated on November 29. This is a non-production academic proof of concept.</p>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<h3 id="development-and-deployment-workflow">Development and deployment workflow</h3>
+<p><img alt="CI checks and manually initiated, commit-gated deployment" src="../images/architecture-ci.svg" /></p>
+<p><em>CI checks and manually initiated, commit-gated deployment.</em></p>
+<p>The deployment command is manually initiated. A successful merge or CI run does not itself trigger cloud deployment. The gate checks the exact requested Git commit's push-triggered CI run and its required steps before connecting to the VM.</p>
+<h3 id="runtime-and-monitoring-architecture">Runtime and monitoring architecture</h3>
+<p><img alt="Restricted runtime access, external liveness monitoring and alerts" src="../images/architecture-runtime.svg" /></p>
+<p><em>Restricted runtime access, external liveness monitoring and alerts.</em></p>
+<p>Port 8000 is bound to the VM's loopback interface and is not opened in the cloud firewall. Incoming IPv4 HTTP connections are permitted to Nginx on port 80; Nginx restricts <code>/health</code> to localhost and UptimeRobot's published IPv4 addresses. All other proxy paths return HTTP 404. The external endpoint carries only non-sensitive liveness information over HTTP.</p>
+<h3 id="ai-request-data-flow">AI request data flow</h3>
+<p><img alt="Input validation, offline model inference and JSON response" src="../images/architecture-inference.svg" /></p>
+<p><em>Input validation, offline model inference and JSON response.</em></p>
+<h2 id="technology-stack-and-repository-layout">Technology stack and repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Python 3.11, FastAPI, Uvicorn</td>
+<td>REST endpoints</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>DistilBERT SST-2, ONNX Runtime, Tokenizers, NumPy</td>
+<td>Local CPU inference</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>Cloudmesh CMX, Jetstream2, Ubuntu 24.04</td>
+<td>VM provisioning and lifecycle management</td>
+</tr>
+<tr>
+<td>Container</td>
+<td>Docker, Docker Compose</td>
+<td>Packaging and runtime configuration</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>GitHub Actions, GNU Make</td>
+<td>Automated and local validation</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Ruff, Pytest, Hadolint</td>
+<td>Python analysis, tests and Dockerfile linting</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Gitleaks, Trivy, SHA256</td>
+<td>Secret scanning, vulnerability detection, model integrity</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Docker health checks, Nginx, UptimeRobot, Discord</td>
+<td>Liveness, availability and alerting</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>MkDocs Material</td>
+<td>Project documentation</td>
+</tr>
+</tbody>
+</table>
+<p>The demonstrated VM was named <code>secure-ai-devops</code>, with flavor <code>m3.small</code>, two vCPUs and 6 GB RAM. A GPU was not needed for the selected model.</p>
+<table>
+<thead>
+<tr>
+<th>Repository file</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/main.py"><code>project/main.py</code></a></td>
+<td>REST API and inference logic</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/test_main.py"><code>project/test_main.py</code></a></td>
+<td>Eight application unit tests</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/Dockerfile"><code>project/Dockerfile</code></a></td>
+<td>Application and model image</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/docker-compose.yml"><code>project/docker-compose.yml</code></a></td>
+<td>Declarative container configuration</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/Makefile"><code>Makefile</code></a></td>
+<td>Local Ruff and Pytest checks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code></a></td>
+<td>CI pipeline and Discord failure reporting</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/verify_ci.py"><code>project/verify_ci.py</code></a></td>
+<td>Commit-level CI approval verification</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/project/deploy.sh"><code>project/deploy.sh</code></a></td>
+<td>CI-gated cloud deployment</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/tree/main/project/monitoring"><code>project/monitoring/</code></a></td>
+<td>Nginx configuration and setup automation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rest-api-and-ai-implementation">REST API and AI implementation</h2>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Method</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>GET</td>
+<td>Returns HTTP 200 with <code>{"status":"healthy"}</code></td>
+</tr>
+<tr>
+<td><code>/analyze?text=...</code></td>
+<td>POST</td>
+<td>Returns model name, sentiment and confidence</td>
+</tr>
+<tr>
+<td><code>/docs</code></td>
+<td>GET</td>
+<td>Interactive OpenAPI documentation, available through private access</td>
+</tr>
+</tbody>
+</table>
+<p>Missing, empty, whitespace-only or oversized input returns HTTP 422. Inference errors are converted to HTTP 503 with a generic error message. The server logs the exception type rather than returning the internal exception to the client.</p>
+<p>The <a href="https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english">pretrained model</a> is downloaded during the Docker build from a pinned model revision. The ONNX model file is checked against a recorded SHA256 checksum. The model and tokenizer are cached in memory when first needed; subsequent requests reuse the loaded session. Inference runs locally on CPU without an API key or external inference request. Network access is still needed to download the model and dependencies when building the image.</p>
+<p>Example from a successful live inference test:</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;model&quot;: &quot;distilbert/distilbert-base-uncased-finetuned-sst-2-english&quot;,
+  &quot;sentiment&quot;: &quot;POSITIVE&quot;,
+  &quot;confidence&quot;: 0.9999
+}
+</code></pre>
+<p>The confidence is the model's predicted class probability for that input, not measured classification accuracy. No model training or comprehensive accuracy benchmark was performed. The <code>/health</code> endpoint measures application liveness, not model readiness; separate inference tests validate model functionality.</p>
+<h2 id="devsecops-and-deployment-controls">DevSecOps and deployment controls</h2>
+<h3 id="continuous-integration">Continuous integration</h3>
+<p>GitHub Actions runs on pushes to <code>main</code> and <code>project/**</code>, pull requests targeting <code>main</code>, and manual workflow dispatch. The job uses Python 3.11 and performs the following checks in order (excluding setup steps):</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Enforcement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gitleaks</td>
+<td>Scans Git history for potential exposed secrets, with redacted output</td>
+</tr>
+<tr>
+<td>Ruff</td>
+<td>Checks application, tests and deployment verifier source</td>
+</tr>
+<tr>
+<td>Pytest</td>
+<td>Exercises health, invalid inputs, mocked classification and inference failure</td>
+</tr>
+<tr>
+<td>Hadolint</td>
+<td>Checks the project Dockerfile</td>
+</tr>
+<tr>
+<td>Docker build</td>
+<td>Builds the application image, including the checked model file</td>
+</tr>
+<tr>
+<td>Trivy</td>
+<td>Fails on HIGH or CRITICAL OS/library findings with available fixes</td>
+</tr>
+<tr>
+<td>Offline inference</td>
+<td>Runs positive and negative model assertions with container networking disabled; verifies non-root UID</td>
+</tr>
+</tbody>
+</table>
+<p>The local <code>make check</code> target performs Ruff and Pytest. The remaining build, security and offline inference checks run through GitHub Actions. A passing Trivy scan represents compliance with the configured severity and fix-availability policy, not the absence of all vulnerabilities.</p>
+<h3 id="deployment-approval-and-rollback">Deployment approval and rollback</h3>
+<p><code>verify_ci.py</code> queries the public repository's GitHub Actions API for the requested full commit SHA. It requires a completed, successful push-triggered CI run, a successful <code>security-and-build</code> job and successful conclusions for all seven required steps. Missing, incomplete, failed or unavailable verification blocks deployment.</p>
+<p><code>deploy.sh</code> invokes the verifier, uses CMX to find the active <code>secure-ai-devops</code> instance and validate its floating IPv4 address, and uses strict SSH host verification. It transfers application files from <code>git archive</code> for the approved commit, builds a commit-tagged image remotely and performs offline inference checks before replacing the running container. The old container is retained temporarily while the new instance is checked using <code>/health</code> and a live positive inference request. Rollback logic attempts to restore the prior container on deployment failure; the intentional rollback failure path has not been tested.</p>
+<p>The demonstrated deployment rebuilds approved source on Jetstream2 rather than promoting the exact CI-scanned image artifact. Deployment approval is therefore a source-revision gate, not image provenance verification. Cloud credentials and SSH private keys remain outside GitHub.</p>
+<h3 id="runtime-controls">Runtime controls</h3>
+<ul>
+<li>The Dockerfile runs the service as <code>appuser</code> (UID 10001), not root.</li>
+<li>The deployment and Compose configurations drop all Linux capabilities and enable <code>no-new-privileges:true</code>.</li>
+<li>Port 8000 is published on <code>127.0.0.1</code> only.</li>
+<li>Docker runs recurring HTTP liveness checks and uses the <code>unless-stopped</code> restart policy.</li>
+<li>Model integrity and dependency consistency are checked at build time. The image uses pinned direct dependencies, but not a fully locked transitive dependency tree or a digest-pinned base image.</li>
+<li>Nginx restricts external access to the health endpoint; it does not expose inference or interactive API documentation.</li>
+</ul>
+<h2 id="observability-and-incident-reporting">Observability and incident reporting</h2>
+<p>Docker liveness checks monitor the application internally. UptimeRobot checks the restricted Nginx endpoint externally at five-minute intervals. The configured monitor used a European region during testing; the application itself remains on Jetstream2 in the United States.</p>
+<p>Two separate Discord webhooks provide alerts in the project channel:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Alert content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Actions</td>
+<td>Failed stage, general stage-specific explanation, repository, branch, commit, deployment approval status and workflow link</td>
+</tr>
+<tr>
+<td>UptimeRobot</td>
+<td>External downtime, HTTP error information and recovery</td>
+</tr>
+</tbody>
+</table>
+<p>The CI notification step runs on failure for non-pull-request events; PR-triggered runs do not send the webhook notification. The webhook URL is provided by the GitHub Actions secret <code>DISCORD_WEBHOOK_URL</code>. No raw CI logs or webhook credentials are published. UptimeRobot holds its own webhook configuration.</p>
+<p>Nginx was configured to allow GET and HEAD on <code>/health</code> and forward either to FastAPI as GET. Unauthorized monitoring requests return 403; other paths return 404. An unavailable application returns 502 through the proxy. This permits an external monitor to detect a real outage without granting access to the AI endpoint.</p>
+<p>During intentional VM shelving, pause the UptimeRobot monitor to avoid false downtime alerts; resume it after the instance and application are healthy.</p>
+<h2 id="reproduction-guide">Reproduction guide</h2>
+<p>The following commands assume access to the course repository and an authorized Jetstream2 allocation. They are based on the implemented files and tested workflow. The monitoring bootstrap script has passed shell syntax validation, but has not been exercised on a fresh VM. Do not run it on a shared Nginx host because it replaces the default site configuration.</p>
+<h3 id="local-application-validation">Local application validation</h3>
+<p>Clone the repository if it is not already present. For local testing, create a separate Python environment; do not install the application dependencies into the Cloudmesh environment. Python 3.11 matches the CI runtime.</p>
+<pre><code class="language-bash">git clone https://github.com/cloudmesh-ai-luc/vrideauxx.git
+cd vrideauxx
+python -m venv .venv
+# Linux / WSL:
+source .venv/bin/activate
+# Windows Git Bash: use source .venv/Scripts/activate instead
+python -m pip install -r project/requirements.txt -r project/requirements-dev.txt
+make check
+</code></pre>
+<p>The tests mock the classifier, so the model files are not required for this local test step. A Docker-capable Linux host can build and execute the service using Compose:</p>
+<pre><code class="language-bash">docker compose -f project/docker-compose.yml up --build -d
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS -X POST 'http://127.0.0.1:8000/analyze?text=I%20love%20this%20project'
+docker compose -f project/docker-compose.yml down
+</code></pre>
+<p>Run the Compose commands only on a separate development host with no existing <code>secure-ai-devops</code> container or conflicting port. The demonstrated cloud Compose validation used a separate container and port with the previously built image to avoid disturbing the live service; the clean Compose build sequence above is a reproduction procedure, not a separate recorded test.</p>
+<h3 id="cloud-provisioning-and-deployment">Cloud provisioning and deployment</h3>
+<p>Use a separate Cloudmesh environment with CMX installed, Jetstream2 authentication configured outside Git, and an authorized SSH key pair. The VM must have Docker, Python 3, curl and sudo access. The deployment script assumes the instance name <code>secure-ai-devops</code> and an Ubuntu login user.</p>
+<pre><code class="language-bash"># In the Cloudmesh environment:
+cmx vm --cloud jetstream list
+# Only if the instance does not exist:
+cmx vm --cloud jetstream start secure-ai-devops --ip yes
+cmx vm --cloud jetstream info secure-ai-devops
+</code></pre>
+<p>Use an active VM with the correct floating IP. If shelved, unshelve the existing instance rather than creating a duplicate. Verify the SSH host fingerprint using a trusted console or other trusted channel before trusting a new host. Do not disable strict SSH host checking. Initial provisioning on Jetstream2 succeeded, although CMX's automated SSH readiness wait required manual verification.</p>
+<p>From the project repository root, with the Cloudmesh environment active, run:</p>
+<pre><code class="language-bash"># Select the CI-approved commit to release.
+SHA=$(git rev-parse HEAD)
+python project/verify_ci.py &quot;$SHA&quot;
+# Set SSH_KEY to the path of the authorized private key if needed.
+# export SSH_KEY=&quot;$HOME/.ssh/your-jetstream-key.pem&quot;
+bash project/deploy.sh &quot;$SHA&quot; --check-only
+bash project/deploy.sh &quot;$SHA&quot;
+</code></pre>
+<p>Wait for the corresponding push-triggered CI run to finish successfully before executing deployment. The preflight checks CI and CMX discovery without replacing the container. The full deployment does not automatically provision the VM or configure external monitoring.</p>
+<p>For private API access, substitute the verified VM address and SSH key path in the following command. Keep the SSH tunnel open while using the API on the workstation.</p>
+<pre><code class="language-bash">ssh -i &quot;$HOME/.ssh/your-jetstream-key.pem&quot; \
+    -N -L 8000:127.0.0.1:8000 ubuntu@VM_FLOATING_IP
+</code></pre>
+<p>In a second terminal or browser, access <code>http://127.0.0.1:8000/health</code> or <code>http://127.0.0.1:8000/docs</code>. Choose an unused local port if port 8000 is occupied.</p>
+<h3 id="external-monitoring-setup">External monitoring setup</h3>
+<ol>
+<li>Create two Discord webhooks in a private project channel, one for CI and one for UptimeRobot. Store the CI webhook in the repository's <code>DISCORD_WEBHOOK_URL</code> Actions secret through authorized settings. Never commit webhook URLs.</li>
+<li>
+<p>With the application running, copy the version-controlled monitoring directory to the dedicated Ubuntu VM. For example, from the repository root using the verified IP and key:</p>
+<p><code>bash
+scp -r -i "$HOME/.ssh/your-jetstream-key.pem" \
+    project/monitoring ubuntu@VM_FLOATING_IP:~/monitoring</code></p>
+</li>
+<li>
+<p>On the VM, execute <code>bash ~/monitoring/setup.sh</code>. The script downloads the official IPv4 list, validates the addresses, generates the allowlist, installs the Nginx configuration, validates syntax and verifies local health. Refresh the list if UptimeRobot changes its addresses.</p>
+</li>
+<li>In Jetstream2, create and attach a dedicated security group allowing ingress TCP 80 for IPv4 (<code>0.0.0.0/0</code>); preserve existing SSH permissions. Nginx enforces the monitor allowlist. Do not open port 8000.</li>
+<li>Configure an HTTP monitor in UptimeRobot for <code>http://VM_FLOATING_IP/health</code>, using the five-minute interval, and attach the separate Discord integration for Up and Down events.</li>
+<li>Verify that the monitor is Up, that an external unlisted client receives 403 for <code>/health</code>, and that <code>/analyze</code> and <code>/docs</code> return 404 externally. On the VM, <code>curl -I http://127.0.0.1/health</code> should return 200.</li>
+</ol>
+<p>For a controlled demonstration, after the monitor reports Up, temporarily stop the application container and confirm 502 responses and a Discord downtime alert. Arrange an automatic recovery before the test, and restart promptly once the alert arrives. Verify 200 responses and recovery notification. Do not do this on a production system.</p>
+<h3 id="lifecycle-and-cleanup">Lifecycle and cleanup</h3>
+<pre><code class="language-bash"># Before planned downtime: pause the UptimeRobot monitor in its dashboard.
+cmx vm --cloud jetstream shelve secure-ai-devops
+# When needed again:
+cmx vm --cloud jetstream unshelve secure-ai-devops
+cmx vm --cloud jetstream info secure-ai-devops
+</code></pre>
+<p>After unshelving, confirm the active state, current floating IP, Docker health and Nginx status before resuming monitoring. If the IP changed, update the monitor and verify the SSH host identity. After the final demonstration, preserve evidence and release cloud resources according to course guidance; delete the monitor or leave it paused when the VM is no longer in use.</p>
+<h2 id="challenges-resolutions-and-changes-from-the-proposal">Challenges, resolutions and changes from the proposal</h2>
+<table>
+<thead>
+<tr>
+<th>Challenge or original assumption</th>
+<th>Resolution and rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chameleon provisioning</td>
+<td>After correcting a VM existence-check issue, provisioning still failed with a scheduler error indicating no valid host. Jetstream2 was selected instead and successfully provisioned through CMX. Provider contributions are documented separately.</td>
+</tr>
+<tr>
+<td>External AI API</td>
+<td>Hosted inference encountered billing requirements. Self-hosted DistilBERT ONNX removed runtime API credentials and enabled offline inference using the available CPU VM.</td>
+</tr>
+<tr>
+<td>Multiple cloud providers</td>
+<td>The revised project requirement allowed CMX with one non-local provider; Jetstream2 satisfies that selected scope.</td>
+</tr>
+<tr>
+<td>Initial Trivy failure</td>
+<td>Three HIGH-severity findings were identified. The Debian <code>libzstd1</code> package was updated and unnecessary setuptools removed. Dependency consistency was checked, and the security gate passed without reducing severity enforcement.</td>
+</tr>
+<tr>
+<td>UptimeRobot HTTP 405</td>
+<td>Logs showed HEAD requests reaching a GET-only FastAPI endpoint. Nginx now forwards allowed monitoring requests as GET while retaining the allowlist and other restrictions.</td>
+</tr>
+<tr>
+<td>Automatic deployment on merge</td>
+<td>A manually initiated but automatically CI-gated local release avoids placing cloud credentials in GitHub or maintaining a dedicated runner.</td>
+</tr>
+<tr>
+<td>GitHub branch protection</td>
+<td>Course repository administration was unavailable to the student. The deployment gate blocks unapproved releases but does not prevent merging a failed revision; repository-level restrictions require an authorized administrator.</td>
+</tr>
+</tbody>
+</table>
+<p>The monitoring objectives from the proposal, including UptimeRobot and Discord notifications, were retained and validated. Changes in hosting, AI inference and deployment initiation reflect the available course resources and the non-production scope.</p>
+<h2 id="limitations-and-future-work">Limitations and future work</h2>
+<ul>
+<li>This project is an educational demonstration and is not intended for production use. </li>
+<li>Deployment is not fully unattended; it requires a locally authenticated CMX environment and a deliberate command.</li>
+<li>CI validates an image built from the approved revision; the remote build is not guaranteed to be the identical scanned artifact. Production promotion would use a scanned immutable image digest and provenance verification.</li>
+<li>Rollback logic is present but its failure path has not been intentionally tested. Container replacement can introduce a brief outage; this is not a zero-downtime release design.</li>
+<li>The monitoring setup script has not been tested on a fresh VM. The IPv4 allowlist requires maintenance, and monitoring is paused when compute resources are intentionally shelved.</li>
+<li>The public monitoring endpoint uses HTTP without TLS; only non-sensitive liveness information is exposed. The inference API is restricted to trusted local/SSH access and does not implement application-level authentication. Query text should not contain sensitive data; URL parameters may appear in access logs.</li>
+<li>Liveness monitoring does not continuously verify model readiness or classification quality. Production monitoring would add readiness checks, metrics, alert escalation and secure logging.</li>
+<li>Branch protection requires administrator permissions. CI failure alerts currently exclude PR-triggered runs, and stage-based explanations are not automated root-cause analysis of raw logs.</li>
+<li>This proof of concept does not provide production availability guarantees, exhaustive vulnerability coverage or comprehensive model-accuracy validation.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>The project demonstrates the integration of AI, cloud computing and DevSecOps using a working REST microservice rather than an isolated pipeline example. The application performed real CPU-based inference on Jetstream2, CI detected and rejected a vulnerable revision, remediation passed subsequent scans, and the deployment gate rejected both failed and incomplete CI runs. External monitoring and Discord notifications were verified through a real, controlled service interruption and recovery. Docker Compose and runtime restrictions were also validated.</p>
+<p>The resulting implementation demonstrates security controls that have been exercised with both success and failure cases, while preserving the distinction between an academic proof of concept and a production-ready deployment system.</p>
+<h3 id="llm-assisted-development">LLM-assisted development</h3>
+<p>LLMs were used for implementation planning, coding assistance, troubleshooting, test design and documentation assistance. Generated changes were applied locally, with actual CI results, terminal output, cloud deployment checks and monitoring events used to evaluate and validate the implementation. The daily progress record provides additional details about this process.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/cloudmesh-ai/cloudmesh-ai-vm">Cloudmesh AI VM</a></li>
+<li><a href="https://docs.jetstream-cloud.org/">Jetstream2 documentation</a></li>
+<li><a href="https://fastapi.tiangolo.com/">FastAPI</a></li>
+<li><a href="https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english">DistilBERT SST-2 model</a> and <a href="https://onnxruntime.ai/">ONNX Runtime</a></li>
+<li><a href="https://docs.github.com/en/actions">GitHub Actions</a></li>
+<li><a href="https://docs.docker.com/">Docker</a> and <a href="https://docs.docker.com/compose/">Docker Compose</a></li>
+<li><a href="https://github.com/gitleaks/gitleaks">Gitleaks</a>, <a href="https://github.com/astral-sh/ruff">Ruff</a>, <a href="https://docs.pytest.org/">Pytest</a>, <a href="https://github.com/hadolint/hadolint">Hadolint</a> and <a href="https://trivy.dev/">Trivy</a></li>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html">Nginx reverse proxy</a></li>
+<li><a href="https://uptimerobot.com/">UptimeRobot</a> and <a href="https://cdn.uptimerobot.com/api/IPv4.txt">official IPv4 monitoring list</a></li>
+<li><a href="https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks">Discord webhooks</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/">MkDocs Material</a></li>
+</ul>
+<h2 id="appendix-a-validation-results-and-supporting-evidence">Appendix A — Validation Results and Supporting Evidence</h2>
+<h3 id="application-and-deployment">Application and deployment</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local Ruff and Pytest on merged main</td>
+<td>All checks passed; 8 passed in 0.44 s</td>
+</tr>
+<tr>
+<td>Live positive and negative inference</td>
+<td>Correct expected labels for the tested examples</td>
+</tr>
+<tr>
+<td>Offline AI inference</td>
+<td>Passed on CI and during cloud deployment</td>
+</tr>
+<tr>
+<td>Model checksum and dependency consistency</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>Failed commit deployment preflight</td>
+<td>Correctly blocked</td>
+</tr>
+<tr>
+<td>Incomplete CI on main</td>
+<td>Correctly blocked</td>
+</tr>
+<tr>
+<td>Approved commit deployment preflight</td>
+<td>Passed; CMX discovered the VM</td>
+</tr>
+<tr>
+<td>Integrated cloud deployment</td>
+<td>Successfully deployed commit <code>19cc6b5</code></td>
+</tr>
+<tr>
+<td>Runtime identity</td>
+<td>UID 10001 (<code>appuser</code>)</td>
+</tr>
+<tr>
+<td>Capability and privilege restrictions</td>
+<td>ALL dropped; <code>no-new-privileges:true</code></td>
+</tr>
+<tr>
+<td>Docker Compose isolated test</td>
+<td>Healthy in 5.8 s; inference and cleanup passed</td>
+</tr>
+<tr>
+<td>Shelve / unshelve</td>
+<td>Application resumed and retained its floating IP in the observed test</td>
+</tr>
+</tbody>
+</table>
+<p>The final merged implementation commit <code>f3d5eab</code> passed all required CI checks. The deployed service was last explicitly released from <code>19cc6b5</code>; the later monitoring configuration was applied and tested on the VM separately. No separate full redeployment of the merged commit is claimed.</p>
+<h3 id="monitoring-and-notification-tests">Monitoring and notification tests</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Observed response / result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local GET and HEAD <code>/health</code> after correction</td>
+<td>HTTP 200</td>
+</tr>
+<tr>
+<td>Unlisted external <code>/health</code></td>
+<td>HTTP 403</td>
+</tr>
+<tr>
+<td>Local POST <code>/health</code> through Nginx</td>
+<td>HTTP 403</td>
+</tr>
+<tr>
+<td>External <code>/analyze</code> and <code>/docs</code> through Nginx</td>
+<td>HTTP 404</td>
+</tr>
+<tr>
+<td>Intentional Pytest failure on a temporary branch</td>
+<td>Discord CI failure alert received</td>
+</tr>
+<tr>
+<td>Initial external HEAD request</td>
+<td>HTTP 405; Discord downtime alert received</td>
+</tr>
+<tr>
+<td>HEAD compatibility correction</td>
+<td>HTTP 200; Discord recovery alert received</td>
+</tr>
+<tr>
+<td>Controlled application outage</td>
+<td>HTTP 502; Discord downtime alert received</td>
+</tr>
+<tr>
+<td>Container restart and health restoration</td>
+<td>HTTP 200; Discord recovery alert received</td>
+</tr>
+</tbody>
+</table>
+<p>Selected monitoring log events (UTC, November 30; evening of November 29 local time):</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01:09–01:10</td>
+<td>UptimeRobot HEAD requests returned 405</td>
+</tr>
+<tr>
+<td>01:15</td>
+<td>UptimeRobot received HTTP 200 after proxy correction</td>
+</tr>
+<tr>
+<td>01:31–01:32</td>
+<td>External checks returned HTTP 502 during deliberate outage</td>
+</tr>
+<tr>
+<td>01:33</td>
+<td>Local health returned HTTP 200 after restart</td>
+</tr>
+<tr>
+<td>01:37</td>
+<td>UptimeRobot received HTTP 200, confirming external recovery</td>
+</tr>
+</tbody>
+</table>
+<h3 id="repository-evidence">Repository evidence</h3>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original failed Trivy scan</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46211359849">CI run 46211359849</a></td>
+</tr>
+<tr>
+<td>Successful security remediation</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46212554053">CI run 46212554053</a></td>
+</tr>
+<tr>
+<td>Integrated deployment revision</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/19cc6b5bbd3b800aff6ed17dcd6bb9117ef4b8b1">Commit 19cc6b5</a> · <a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46220224990">CI run 46220224990</a></td>
+</tr>
+<tr>
+<td>Discord CI notification code</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/ac89afb">Commit ac89afb</a></td>
+</tr>
+<tr>
+<td>Reproducible monitoring configuration</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/5d28a53">Commit 5d28a53</a></td>
+</tr>
+<tr>
+<td>Linux script portability</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/40095ee">Commit 40095ee</a></td>
+</tr>
+<tr>
+<td>Final pull request</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/pull/6">Merged PR #6</a> · <a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46336876198">PR CI run 46336876198</a></td>
+</tr>
+<tr>
+<td>Final implementation</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/commit/f3d5eab6612b6ce07da9afd0771dffa120753c1b">Commit f3d5eab</a> · <a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46337709971">Main CI run 46337709971</a></td>
+</tr>
+<tr>
+<td>Detailed daily project record</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/blob/main/assignments/STATUS.md">STATUS.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>Selected screenshots and supporting visual evidence are
+provided in Appendix B.</p>
+<p><strong>December 9, 2026 — continuous security validation</strong></p>
+<p>A documentation-only commit triggered CI and detected eight HIGH-severity findings across three distinct vulnerabilities in Debian libc and OpenSSL packages. Patched dependency versions were pinned to satisfy Hadolint. The corrected Dockerfile subsequently passed all seven required CI stages, including Trivy and offline inference. This validates the rebuilt CI image; it does not claim another cloud deployment.</p>
+<table>
+<thead>
+<tr>
+<th>Additional evidence</th>
+<th>Repository link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Updated vulnerability findings</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48401704048">DevSecOps CI run #42</a></td>
+</tr>
+<tr>
+<td>Successful remediation and full CI validation</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308289">DevSecOps CI run #45</a></td>
+</tr>
+<tr>
+<td>Offline model inference: positive 0.9999, negative 0.9996</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308289/job/148690927562">CI job logs</a></td>
+</tr>
+<tr>
+<td>Intentional CI failure and Discord notification</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/46323396959">Notification test workflow</a></td>
+</tr>
+<tr>
+<td>Documentation publishing</td>
+<td><a href="https://github.com/cloudmesh-ai-luc/vrideauxx/actions/runs/48412308232">Successful publish-docs workflow</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-b-visual-validation-evidence">Appendix B — Visual Validation Evidence</h2>
+<p>The following screenshots provide supporting visual evidence
+of application validation, CI security enforcement, repository
+integration, and operational monitoring.</p>
+<h3 id="local-application-validation_1">Local Application Validation</h3>
+<p><img alt="Local Ruff and Pytest validation" src="../images/local-tests.png" /></p>
+<p><em>Local execution of <code>make check</code>, demonstrating successful
+Ruff validation and eight passing application unit tests.</em></p>
+<h3 id="continuous-integration-and-security-validation">Continuous Integration and Security Validation</h3>
+<h4 id="initial-ci-failure">Initial CI Failure</h4>
+<p><img alt="Initial CI failure" src="../images/trivy-failure.png" /></p>
+<p><em>CI run #21 failed during security validation, demonstrating
+the enforcement of the pipeline's security requirements.</em></p>
+<h4 id="successful-validation-following-remediation">Successful Validation Following Remediation</h4>
+<p><img alt="Successful CI following remediation" src="../images/trivy-remediation.png" /></p>
+<p><em>CI run #23 demonstrates successful pipeline execution
+following vulnerability remediation.</em></p>
+<h4 id="successful-integrated-ci-pipeline">Successful Integrated CI Pipeline</h4>
+<p><img alt="Successful DevSecOps CI pipeline" src="../images/ci-success.png" /></p>
+<p><em>CI run #35 successfully validates the merged implementation
+on the main branch.</em></p>
+<h4 id="automated-ci-failure-notification">Automated CI Failure Notification</h4>
+<p><img alt="Discord CI failure notification" src="../images/discord-ci-failure.png" /></p>
+<p><em>An intentional unit test failure triggers an automated
+Discord notification identifying the failed stage and
+indicating that deployment is not approved.</em></p>
+<h3 id="operational-monitoring-and-incident-response">Operational Monitoring and Incident Response</h3>
+<h4 id="initial-http-405-failure-and-recovery">Initial HTTP 405 Failure and Recovery</h4>
+<p><img alt="HTTP 405 failure and recovery" src="../images/discord-http405-recovery.png.png" /></p>
+<p><em>UptimeRobot detects a monitoring compatibility issue.
+Recovery is confirmed following correction of the
+Nginx reverse proxy configuration.</em></p>
+<h4 id="controlled-application-outage">Controlled Application Outage</h4>
+<p><img alt="UptimeRobot outage detection" src="../images/monitoring-outage-confirmed.png" /></p>
+<p><em>UptimeRobot detects the deliberate interruption of the
+application container during incident response testing.</em></p>
+<h4 id="service-restoration">Service Restoration</h4>
+<p><img alt="UptimeRobot service restoration" src="../images/monitoring-restored.png" /></p>
+<p><em>External monitoring confirms that application availability
+has been restored following the container restart.</em></p>
+<h4 id="automated-outage-and-recovery-notifications">Automated Outage and Recovery Notifications</h4>
+<p><img alt="Discord outage and recovery notifications" src="../images/discord-http502-recovery.png.png" /></p>
+<p><em>Discord receives both the HTTP 502 downtime alert and
+the subsequent service recovery notification.</em></p>
+<h4 id="incident-activity-log">Incident Activity Log</h4>
+<p><img alt="UptimeRobot incident activity log" src="../images/monitoring-activity-log.png.png" /></p>
+<p><em>The activity log confirms external failure detection,
+incident verification, service recovery, and successful
+Discord notification delivery.</em></p>
+<h3 id="repository-integration">Repository Integration</h3>
+<h4 id="final-project-pull-request">Final Project Pull Request</h4>
+<p><img alt="Final project pull request summary" src="../images/project-merged.png" /></p>
+<p><em>Pull Request #6 documents the implemented features,
+validation results, deployment controls, and project scope.</em></p>
+<h4 id="implementation-history-and-successful-merge">Implementation History and Successful Merge</h4>
+<p><img alt="Implementation history and successful merge" src="../images/project-merged-2.png" /></p>
+<p><em>The commit history demonstrates incremental implementation,
+security remediation, CI deployment gate integration,
+monitoring configuration, and successful integration
+into the main branch.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
